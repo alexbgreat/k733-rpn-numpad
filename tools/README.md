@@ -7,7 +7,10 @@ Host-side Python scripts for the K733. Two groups:
 - **Dump tools**: `capture.py` and `capture5.py` read flash through the SWire probe
   (see [docs/SWIRE.md](../docs/SWIRE.md)), and `hid/*.py` analyse a dump file offline.
 
-**For normal use you only need `ota_reflash.py`**, or the
+New here? Follow **[GUIDE.md](../GUIDE.md)**, which walks through dumping, checking, building and
+flashing in order. This page is the reference for each script.
+
+**For normal use you only need `capture.py`, `check_dump.py` and `ota_reflash.py`**, or the
 [web flasher](https://alexbgreat.github.io/k733-rpn-numpad/flasher/), which runs the same
 protocol in the browser. The other OTA scripts are the experiments that worked the protocol
 out. They're kept so the findings in [HANDOFF.md §2](../HANDOFF.md) can be reproduced.
@@ -192,6 +195,7 @@ sends a commit. Some freeze the calculator or reboot the numpad; a replug fixes 
 | Script | Use |
 |---|---|
 | `capture.py [out.bin] [COMnn]` | Read a chunk-confirmed flash dump from the SWire probe over its USB serial port. Default output `k733_flash.bin`. |
+| `check_dump.py [file]` | Check a dump: firmware CRC, blank areas, and whether it's the stock build the RPN patch fits. Compares only the firmware region, since everything from `0x40000` up differs between units (settings, MAC, pairing keys). |
 | `capture5.py [COMnn]` | Take five more dumps and compare them byte for byte with each other and with `k733_flash.bin`. Writes `dump1.bin`…, plus a per-byte majority vote if they disagree. |
 
 ## Offline firmware analysis (`hid/`)

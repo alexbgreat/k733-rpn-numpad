@@ -3,6 +3,7 @@
 <p align="center"><img src="docs/k733.png" alt="Redragon K733 COVE numpad" width="240"></p>
 
 <p align="center">
+  <b><a href="GUIDE.md">Step-by-step guide</a></b> ·
   <b><a href="https://alexbgreat.github.io/k733-rpn-numpad/">Project write-up</a></b> ·
   <b><a href="https://alexbgreat.github.io/k733-rpn-numpad/flasher/">Web flasher</a></b> ·
   <b><a href="https://alexbgreat.github.io/k733-rpn-numpad/segment-map.html">Segment map</a></b>
@@ -52,7 +53,8 @@ dump (see [Building](#building)).
 
 | Path | What |
 |---|---|
-| [HANDOFF.md](HANDOFF.md) | **Start here.** Memory map, flash regions, address map for the patch, full OTA procedure, safety notes. |
+| [GUIDE.md](GUIDE.md) | **Start here to do it yourself:** parts, wiring, dump, check, build, flash, restore, and writing your own patch. |
+| [HANDOFF.md](HANDOFF.md) | Technical reference. Memory map, flash regions, address map for the patch, full OTA procedure, safety notes. |
 | [RPN.md](RPN.md) | RPN mode: behaviour, RAM layout, hooks, how it was built. |
 | `src/`, `platformio.ini`, `swire.pio`, `test_codec.py` | The SWire probe firmware (PlatformIO, Pico 2 W). See [docs/SWIRE.md](docs/SWIRE.md). |
 | `tools/` | Host scripts: `capture*.py` (dump via the probe), `ota_reflash.py` (USB flasher), the OTA experiments, `hid/` (USB/HID descriptor dumpers). **[tools/README.md](tools/README.md)** explains each one and how to use it. |
@@ -62,6 +64,9 @@ dump (see [Building](#building)).
 | `docs/` | SWire probe notes, Ghidra/TC32 decompiler notes, ZMK assessment, display segment map. |
 
 ## Building
+
+> The full walkthrough, from parts list to flashing, with expected output and fixes at
+> each step, is in **[GUIDE.md](GUIDE.md)**. The short version follows.
 
 You need a dump of your own keypad (`k733_flash.bin`), taken with the SWire probe
 (`tools/capture.py`, see [docs/SWIRE.md](docs/SWIRE.md)), and the `arm-none-eabi`

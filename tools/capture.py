@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Capture a chunk-confirmed flash dump from the Pico SWire probe and verify it.
 
-The firmware confirms every 128-byte chunk by requiring two byte-identical
-reads before emitting it, so the stream should be trustworthy. This script
-still checks it independently, because the strongest available evidence is
-external: the flash above the firmware is erased, so every chunk there MUST be
-128 x 0xFF. Any deviation is a read error, which gives a direct error-rate
-measurement that does not depend on the firmware's own self-assessment.
+The probe confirms every 128-byte chunk by requiring two byte-identical reads
+before sending it. This script still checks the result independently: the
+firmware must match the CRC stored in its own trailer, and the space between the
+firmware and 0x40000 must be erased (all 0xFF). Flash from 0x40000 up holds
+per-unit data (settings, keymap, MAC, pairing keys), so it is not judged here.
+Run tools/check_dump.py afterwards for the full check.
 
 Usage:  python capture.py [out.bin] [COMnn]
 """
@@ -15,7 +15,6 @@ import sys, time, serial, serial.tools.list_ports
 OUT  = sys.argv[1] if len(sys.argv) > 1 else "k733_flash.bin"
 PORT = sys.argv[2] if len(sys.argv) > 2 else None
 C    = 128
-CODE = 0x20000      # firmware occupies roughly below this; above should be erased
 
 
 def open_port(timeout=180):
@@ -47,31 +46,40 @@ def read_line(s):
 
 
 def verify(d):
-    print(f"\n=== verification ===")
+    """Independent checks on the dump. Only regions that are the same on every K733 are judged:
+    the firmware (CRC) and the blank space after it. 0x40000 and up holds per-unit data
+    (settings, keymap, MAC, pairing keys), so it is never expected to be blank."""
+    import struct, zlib
+    print()
+    print("=== verification ===")
     print(f"size                 : {len(d)}")
-    ee = d.count(0xEE)
-    print(f"0xEE (unconfirmed)   : {ee}  ({100*ee/len(d):.3f}%)")
+    ok = True
 
-    FF = b"\xFF" * C
+    size = struct.unpack_from("<I", d, 0x18)[0] if len(d) >= 0x1C else 0
+    if d[8:12] == b"KNLT" and (size & 0xF) == 4 and size <= len(d):
+        stored = struct.unpack_from("<I", d, size - 4)[0]
+        calc = (~zlib.crc32(d[:size - 4])) & 0xFFFFFFFF
+        good = stored == calc
+        print(f"firmware CRC         : 0x{calc:08X} over 0x{size:X} bytes  "
+              + ("OK" if good else f"BAD (image says 0x{stored:08X})"))
+        ok &= good
+    else:
+        print("firmware header      : BAD (no KNLT marker or invalid size)")
+        ok = False
+        size = 0
+
+    # From the end of the firmware up to 0x40000 must be erased (0xFF).
+    lo = (max(size, 0x1EB14) + C - 1) // C * C
     tot = clean = 0
-    for off in range(CODE, len(d), C):
-        blk = d[off:off+C]
-        if len(blk) < C: break
+    for off in range(lo, min(0x40000, len(d)), C):
         tot += 1
-        clean += (blk == FF)
+        clean += (d[off:off + C] == bytes([0xFF]) * C)
     rate = 100 * (tot - clean) / tot if tot else 0
-    print(f"erased-region chunks : {clean}/{tot} perfectly 0xFF")
-    print(f"=> CHUNK ERROR RATE  : {rate:.3f}%   "
-          + ("GOOD" if rate < 0.05 else "STILL CORRUPT"))
-
-    LM = [("KNLT @0x08",         0x08,    b"KNLT"),
-          ("7seg font @0x1C78C", 0x1C78C, bytes([0x3F,0x06,0x5B,0x4F,0x66,
-                                                 0x6D,0x7D,0x07,0x7F,0x6F])),
-          ("HID desc @0x1D204",  0x1D204, bytes([0x05,0x01,0x09,0x06,0xA1,0x01])),
-          ("VID 320F @0x1E8C1",  0x1E8C1, bytes([0x0F,0x32]))]
-    for lbl, o, p in LM:
-        print(f"  {lbl:<22} {'OK' if d[o:o+len(p)] == p else 'BAD'}")
-    return rate
+    print(f"blank-region chunks  : {clean}/{tot} perfectly 0xFF (0x{lo:X}-0x3FFFF)")
+    ok &= rate == 0
+    print("=> " + ("GOOD: firmware intact. Run tools/check_dump.py for the full check."
+                   if ok else "CORRUPT: check ground and the SWS connection, then dump again."))
+    return 0 if ok else 100
 
 
 def main():

@@ -157,10 +157,14 @@ backlight adjustment.</p>
 <div class="note">Flashing the patch needs only a USB cable, but building it needs a copy of your
 keypad's stock firmware. The stock firmware has no command that reads flash back over USB, so
 that copy comes from a one-time SWire dump.</div>
+<p>The <a href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/GUIDE.md"><strong>step-by-step
+guide</strong></a> covers each of these in detail: parts, wiring, what each command prints, and what to
+do when it doesn't.</p>
 <ol class="steps">
   <li><strong>Dump your keypad's flash</strong> with the SWire probe: a Raspberry Pi Pico 2 W
   running <code>src/</code>, wired to the SWS pad, and <code>tools/capture.py</code> on the PC.
-  Keep this file safe: it is your way back to stock. See <a href="#dump">Dumping the flash</a>.</li>
+  Check it with <code>python tools/check_dump.py k733_flash.bin</code>. Keep the file safe: it is your
+  way back to stock. See <a href="#dump">Dumping the flash</a>.</li>
   <li><strong>Build the patched image</strong> straight from your dump:
   <pre><code>python patches/build.py rpn k733_flash.bin k733_rpn.bin</code></pre>
   <code>build.py</code> checks the dump holds the known stock firmware, renames the USB product
