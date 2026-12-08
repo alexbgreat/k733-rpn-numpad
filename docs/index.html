@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K733 RPN Numpad — reverse engineering a calculator numpad</title>
+<meta name="description" content="Dumping, reverse engineering and patching the Redragon K733 COVE numpad's Telink TLSR8270 firmware to add an RPN calculator mode, flashed over USB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --fg:#1b1d2a; --muted:#5d6077; --line:#d9dbe6; --accent:#4b45c9; --on-accent:#fff;
+  --code-bg:#eceef5; --warn:#b45309;
+  --f-display:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#10111a; --surface:#181a26; --fg:#e6e7f2; --muted:#9a9db5; --line:#2a2d40; --accent:#9d97ff; --on-accent:#10111a;
+  --code-bg:#1f2131; --warn:#f59e0b; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--f-body)}
+a{color:var(--accent)}
+.layout{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+.toc{position:sticky;top:0;align-self:start;padding:28px 0;max-height:100vh;overflow:auto}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:14px;padding:3px 0 3px 10px;border-left:2px solid transparent}
+.toc a:hover{color:var(--fg);border-left-color:var(--line)}
+.toc .home{font-family:var(--f-display);font-weight:600;color:var(--fg);font-size:15px;margin-bottom:10px;padding-left:0}
+main{min-width:0;padding:28px 0 80px;max-width:780px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.2;letter-spacing:.01em}
+h1{font-size:clamp(2rem,5vw,2.8rem);margin:0 0 10px}
+h2{font-size:1.6rem;margin:64px 0 14px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1.15rem;margin:30px 0 8px}
+p,li{max-width:72ch}
+.lede{font-size:1.12rem;color:var(--muted);margin:0 0 22px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:center}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero img{width:150px;justify-self:center}}
+.hero img{width:100%;height:auto}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+code,pre,kbd{font-family:var(--f-mono);font-size:.9em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);padding:14px 16px;border-radius:8px;overflow:auto;line-height:1.5}
+pre code{background:none;padding:0}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+figure{margin:18px 0}
+figure img{max-width:100%;height:auto;border-radius:8px;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.note{border-left:3px solid var(--accent);background:var(--surface);padding:10px 14px;border-radius:0 8px 8px 0;margin:16px 0}
+.note.warn{border-left-color:var(--warn)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:14px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:600 14px/26px var(--f-display);text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:64px;padding-top:18px}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <a class="home" href="#top">K733 RPN Numpad</a>
+  <a href="#using">Using RPN mode</a>
+  <a href="#install">Getting it on your numpad</a>
+  <a href="#chip">Identifying the chip</a>
+  <a href="#dump">Dumping the flash</a>
+  <a href="#reading">Reading TC32 code</a>
+  <a href="#calculator">How the calculator works</a>
+  <a href="#ota">The USB update protocol</a>
+  <a href="#patching">Patching it in</a>
+  <a href="#more">Further reading</a>
+  <a href="#thanks">Acknowledgements</a>
+  <a href="flasher/">Web flasher →</a>
+  <a href="segment-map.html">Segment map →</a>
+  <a href="https://github.com/alexbgreat/k733-rpn-numpad">GitHub →</a>
+</nav>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>K733 RPN Numpad</h1>
+    <p class="lede">The Redragon K733 COVE is a numpad with a built-in calculator and a 10-digit
+    display. This project dumped its firmware, worked out how it ticks, and patched in an
+    <strong>RPN (reverse Polish) calculator mode</strong>. The patch installs over the stock USB
+    updater, so you never have to reopen the case.</p>
+    <div class="actions">
+      <a class="btn primary" href="flasher/">Web flasher</a>
+      <a class="btn" href="segment-map.html">Interactive segment map</a>
+      <a class="btn" href="https://github.com/alexbgreat/k733-rpn-numpad">Source on GitHub</a>
+    </div>
+  </div>
+  <img src="k733.png" alt="Redragon K733 COVE numpad with its calculator display and knob" width="190" height="304">
+</div>
+
+<div class="note warn"><strong>No firmware is distributed here.</strong> The stock firmware is
+Redragon/eVision's code, and a full flash dump also holds that unit's MAC address and Bluetooth
+pairing keys. To use the patch you build it from a dump of your own keypad (see
+<a href="#install">Getting it on your numpad</a>).</div>
+
+<!-- ============================================================ -->
+<h2 id="using">Using RPN mode</h2>
+<p>RPN lives inside the stock calculator (CAL) mode. PC mode, where the pad is a normal numpad,
+is untouched.</p>
+
+<h3>The knob menu</h3>
+<p><strong>Click</strong> the knob to open the menu, <strong>turn</strong> to move (a lit separator
+shows where you are) and click again to choose. A long press still does the stock
+backlight adjustment.</p>
+<div class="tablewrap"><table>
+<tr><th>Item</th><th>What it does</th></tr>
+<tr><td><code>rPn on/oFF</code></td><td>Turn RPN mode on or off. The choice is saved to flash and survives unplugging.</td></tr>
+<tr><td><code>nEG</code></td><td>Change the sign of the number being typed, or of X.</td></tr>
+<tr><td><code>SUUAP</code></td><td>Swap X and Y.</td></tr>
+<tr><td><code>roLL</code></td><td>Roll the stack down (X goes to the bottom).</td></tr>
+<tr><td><code>CLr</code></td><td>Clear the stack.</td></tr>
+<tr><td><code>ESC</code></td><td>Close the menu.</td></tr>
+</table></div>
+
+<h3>Keys</h3>
+<p>X is the number on the display and the number you are typing, as on a classic HP calculator.
+<kbd>5</kbd> <kbd>Enter</kbd> <kbd>3</kbd> <kbd>+</kbd> gives 8 with nothing left over.</p>
+<div class="tablewrap"><table>
+<tr><th>Key</th><th>While typing</th><th>Otherwise</th></tr>
+<tr><td>digits, <kbd>.</kbd></td><td>Append a digit</td><td>Start a new X. After a result, the result moves up to Y first.</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Copy X into Y; the next digit replaces X</td><td>Duplicate X. While scrolling: copy that level to X.</td></tr>
+<tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>×</kbd> <kbd>÷</kbd></td><td colspan="2">Y op X</td></tr>
+<tr><td><kbd>Backspace</kbd></td><td>Delete a character</td><td>Drop X</td></tr>
+<tr><td><kbd>AC</kbd></td><td>Cancel the entry, putting X back</td><td>Clear the stack</td></tr>
+<tr><td>Knob turn</td><td colspan="2">Scroll the stack. The display shows <code>N value</code>, with level 1 = Y. Any key returns to X.</td></tr>
+<tr><td><kbd>SEND</kbd></td><td colspan="2">Types the value on screen into the computer, e.g. <code>-12.5</code>.</td></tr>
+</table></div>
+
+<h3>Reading the display</h3>
+<ul>
+  <li><strong>Separators</strong> (the seven apostrophes between digits) count the values beneath X:
+  separator 1 = there is a Y, 2 = a Z, and so on. All seven lit means seven or more. The stack holds 200 values.</li>
+  <li><code>_</code> means the stack is empty; <code>oF</code> means the value is too big to show.</li>
+  <li>Errors stay until the next key: <code>Err 1</code> too few values, <code>2</code> divide by zero,
+  <code>3</code> stack full, <code>4</code> memory guard tripped (stack cleared), <code>5</code> square root of a negative number.</li>
+  <li>Up to 10 digits and 6 decimals are shown, rounded to fit. Maths is done in 64-bit doubles by the stock calculator code.</li>
+</ul>
+<p>The full behaviour, including a few corner cases, is in
+<a href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/RPN.md">RPN.md</a>.</p>
+
+<!-- ============================================================ -->
+<h2 id="install">Getting it on your numpad</h2>
+<div class="note">Flashing the patch needs only a USB cable, but building it needs a copy of your
+keypad's stock firmware. The stock firmware has no command that reads flash back over USB, so
+that copy comes from a one-time SWire dump.</div>
+<ol class="steps">
+  <li><strong>Dump your keypad's flash</strong> with the SWire probe: a Raspberry Pi Pico 2 W
+  running <code>src/</code>, wired to the SWS pad, and <code>tools/capture.py</code> on the PC.
+  Keep this file safe: it is your way back to stock. See <a href="#dump">Dumping the flash</a>.</li>
+  <li><strong>Build the patched image.</strong> Make the product-string variant described in HANDOFF §2.3, then:
+  <pre><code>python patches/build.py rpn k733_rpnname.bin k733_rpn.bin</code></pre>
+  <code>build.py</code> compiles the patch, converts it to TC32, installs the hooks, fixes the size
+  field and CRC, and checks that nothing else changed.</li>
+  <li><strong>Flash it</strong> with the <a href="flasher/">web flasher</a> (desktop Chrome or Edge)
+  or from Python:
+  <pre><code>python tools/ota_reflash.py k733_rpn.bin</code></pre>
+  It takes about 16 seconds. The numpad reboots and comes back as <em>RPN Numpad</em>.</li>
+  <li><strong>To go back to stock</strong>, flash your original dump the same way.</li>
+</ol>
+<div class="note warn"><strong>At your own risk.</strong> The updater verifies every chunk and the
+whole image before it installs anything, and an upload that fails is never committed. A patch that
+installs correctly but is itself broken can still stop the numpad booting, though. Keep your dump.</div>
+
+<!-- ============================================================ -->
+<h2 id="chip">Identifying the chip</h2>
+<p>The main chip is marked <strong>eVision VS11K34A</strong>. eVision (USB vendor ID
+<code>0x320F</code>) is a Shenzhen design house that rebadges other vendors' silicon. Its rebrand
+table, collected in <a href="https://github.com/scholzri/rainy75-zmk">rainy75-zmk</a> from the
+SonixQMK keyboard database, maps the VS11K34A to a <strong>Telink TLSR8270</strong>: a TC32 core,
+512 KB of flash and 32 KB of SRAM, with Bluetooth and a 2.4 GHz radio.</p>
+<p>That was the key fact. Telink's TLSR82xx family has open-source debug and programming tools,
+and the 8270 uses a 3-byte SWire address, not the 2 bytes of the older 826x.</p>
+
+<!-- ============================================================ -->
+<h2 id="dump">Dumping the flash over SWire</h2>
+<p>Telink chips have a single-wire debug port called SWire (SWS). Whoever drives it can
+halt the CPU and read any address, including the flash controller. The probe is a Raspberry Pi
+Pico 2 W running an SWire master built on the RP2350's PIO, a tiny state machine that drives
+the line open-drain and samples it at the same time.</p>
+<figure>
+  <img src="board_pins.png" alt="K733 main board with an unpopulated three-pin header boxed in red" loading="lazy">
+  <figcaption>The K733 main board. The unpopulated three-pin header in the bottom-right corner
+  (boxed) was used for the dump. Its exact pinout wasn't recorded: ground is the pad with the
+  star-shaped thermal relief, and SWS is believed to be next to it. Check with a meter first.</figcaption>
+</figure>
+<h3>What the documentation gets wrong</h3>
+<p>Telink's own description of the wire format doesn't match real silicon. A bit is a 7-unit
+cell, about 1.5 µs long, and a byte is 10 cells. Reads only work if the master clocks the first
+cell of every response byte. The chip replies on its own oscillator, so the decoder has to
+measure the chip's cell period and set its threshold from that. The spacing between bytes the
+master expects must also grow with that period. Get it wrong and the first byte of every reply is
+right and everything after it is garbage.</p>
+<p>The CPU has to be halted within moments of power-up, before the firmware turns the SWS pin
+into ordinary I/O. The probe power-cycles the target and immediately starts sending "stall the
+core" writes until one sticks.</p>
+<h3>Making sure the dump was real</h3>
+<p>Familiar strings and tables are not proof of a good dump: early captures had the right USB IDs
+and font table yet were about 30% corrupt. The real tests were the blank region above the code,
+which must read back as all <code>0xFF</code>; two copies of a pairing-data block that must match
+byte for byte; and repeat captures. Every 128-byte chunk was read twice and only accepted when the
+reads agreed. <strong>Six captures, including one from a separate session, matched on all
+524,288 bytes.</strong></p>
+<p>The corruption had been electrical, not a protocol problem: a weak ground and a loose connector.
+Once those were fixed, the retry count fell over a session instead of rising.</p>
+<p>Details: <a href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/docs/SWIRE.md">docs/SWIRE.md</a>.</p>
+
+<!-- ============================================================ -->
+<h2 id="reading">Reading TC32 code</h2>
+<p>TC32 is Telink's in-house instruction set. Under the hood it is ARM Thumb-1 (ARMv4T) with the
+top five bits of every 16-bit instruction shuffled by a fixed permutation. Undo the permutation,
+using the table from <a href="https://github.com/goyamamoto/tc32-devtools">tc32-devtools</a>, and
+the ordinary Capstone Thumb disassembler reads it. <code>analysis/tc32ann.py</code> does this, and
+also resolves literal-pool loads and call targets and labels addresses as flash, register or SRAM.</p>
+<p>Address space: flash at <code>0x000000</code>, peripheral registers at <code>0x800000</code>,
+SRAM at <code>0x840000</code>. The code ends at <code>0x1EB14</code>, and a second slot at
+<code>0x20000</code> receives updates.</p>
+
+<!-- ============================================================ -->
+<h2 id="calculator">How the stock calculator works</h2>
+<p>Following references to the 7-segment font table (at <code>0x1C78C</code>) led to the digit
+renderer, the display driver and then the calculator. The design turned out to be very patch-friendly:</p>
+<div class="cards">
+  <div class="card"><h3>Display is just text</h3><p>The calculator writes an ASCII string to SRAM
+  and sets a dirty flag. A separate routine turns it into segment bits for the driver chip.</p></div>
+  <div class="card"><h3>Real doubles</h3><p>Arithmetic is IEEE-754 64-bit floating point in software,
+  with its own <code>strtod</code> and <code>sprintf("%f")</code>, all of which the patch can call.</p></div>
+  <div class="card"><h3>A key queue</h3><p>Keys reach the calculator through a small FIFO, so a patch
+  can take over the keys without touching the key scanning.</p></div>
+  <div class="card"><h3>Room to grow</h3><p>Free flash after the image, a blank settings sector, and
+  spare SRAM. A test patch measured the stack's real peak use to find a safe gap.</p></div>
+</div>
+<p>To map the display, a test patch played a calibration sequence on it: it lit each segment in a
+pattern of frames, and a phone video was decoded with the Chinese remainder theorem to identify
+which of the 104 bits drives which mark. The result is the
+<a href="segment-map.html">interactive segment map</a>. It also found seven separator marks the stock
+firmware never uses, which became RPN mode's stack-depth gauge.</p>
+<figure>
+  <img src="display_allon.jpg" alt="The K733 display with every segment lit" loading="lazy">
+  <figcaption>Every segment lit.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="ota">The USB update protocol</h2>
+<p>The stock firmware has a Telink-style firmware-update receiver built in. It listens on
+<strong>USB HID report ID 5</strong> on interface 1, with 33-byte reports. It was worked out from the
+disassembly and then proven on hardware, first by flashing back the identical stock image and then
+modified ones.</p>
+<pre><code>byte 0      05            report ID
+byte 1..4   n+9 01 n+7 n+3
+byte 5..8   04 52 28 00   magic: the report is ignored without it
+byte 9..10  command or chunk index (little-endian)
+byte 11..   payload, zero-padded to 33 bytes</code></pre>
+<div class="tablewrap"><table>
+<tr><th>Command</th><th>Effect</th></tr>
+<tr><td><code>FF01</code> arm</td><td>Enter update mode. The calculator stops, and a 180 s session timer starts.</td></tr>
+<tr><td>data chunk</td><td><code>[index][16 bytes][CRC16-MODBUS]</code>. The device programs it, reads it back, and replies with the next index it expects.</td></tr>
+<tr><td><code>FF02</code> commit</td><td><code>[last][last XOR FFFF]</code>. Switches to the new image and reboots. Refused unless the whole image's CRC checked out.</td></tr>
+</table></div>
+<p>The device checks each chunk's CRC16, reads each chunk back after programming it, and checks a
+CRC-32 over the whole image (the JAMCRC variant: CRC-32 without the final inversion, stored in the
+image's last 4 bytes). So an acknowledgement of the final chunk means the device has verified the
+whole image. The flashers follow those acknowledgements and stop before the commit if anything is
+off, so a bad upload is never installed. Unknown commands make it reboot, so the tools never send
+anything else.</p>
+<p>Details: HANDOFF.md §2 and <a href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/analysis/OTA.md">analysis/OTA.md</a>.</p>
+
+<!-- ============================================================ -->
+<h2 id="patching">Patching it in</h2>
+<p>The RPN code is C with a little assembly, compiled for Thumb with a normal ARM GCC, then
+converted to TC32 by applying the opcode permutation in reverse. <code>build.py</code> appends it after the stock code at
+<code>0x1EB20</code> (about 3.7 KB), grows the image's size field, and patches a handful of
+call sites and table entries to point at it:</p>
+<div class="tablewrap"><table>
+<tr><th>Hook</th><th>How</th></tr>
+<tr><td>Knob click, Num Lock</td><td>Entries in the stock special-key jump table redirected to small stubs.</td></tr>
+<tr><td>Knob turn</td><td>Two call sites in the rotary encoder decoder.</td></tr>
+<tr><td>Calculator task</td><td>Main-loop calls go to the RPN engine, which runs the stock calculator when RPN is off.</td></tr>
+<tr><td>Display</td><td>The display refresh calls an overlay that writes RPN's digits over the segment data just before it is sent, so stock animations can't wipe it.</td></tr>
+<tr><td>SEND</td><td>No hook: RPN fills the stock SEND buffer and sets its ready flag.</td></tr>
+</table></div>
+<p>The stack (200 doubles) lives in the SRAM gap that was measured, with a guard word that is checked on
+every key. The RPN on/off setting is saved with the firmware's own record-log routines, in a
+flash sector the stock code never touches. Finally <code>build.py</code> recomputes the CRC and checks
+that the only bytes changed are the ones it meant to change.</p>
+<p>Before RPN mode, three test patches proved the approach on hardware: the display census, an SRAM
+survey that found the instruction cache's location and the stack's peak, and a minimal knob menu.</p>
+
+<!-- ============================================================ -->
+<h2 id="more">Further reading</h2>
+<div class="cards">
+  <a class="card" href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/HANDOFF.md" style="text-decoration:none;color:inherit"><h3>HANDOFF.md</h3><p>The technical reference: memory map, flash regions, address map, full update procedure, safety notes.</p></a>
+  <a class="card" href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/analysis/DECOMP.md" style="text-decoration:none;color:inherit"><h3>analysis/DECOMP.md</h3><p>The firmware map: display, keys, calculator, knob, settings storage, with every address cited.</p></a>
+  <a class="card" href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/RPN.md" style="text-decoration:none;color:inherit"><h3>RPN.md</h3><p>RPN mode as built: behaviour, RAM layout, hooks and source files.</p></a>
+  <a class="card" href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/docs/SWIRE.md" style="text-decoration:none;color:inherit"><h3>docs/SWIRE.md</h3><p>The SWire probe: protocol, traps, bring-up order and dump verification.</p></a>
+  <a class="card" href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/docs/GHIDRA.md" style="text-decoration:none;color:inherit"><h3>docs/GHIDRA.md</h3><p>Setting up a TC32 decompiler in Ghidra.</p></a>
+  <a class="card" href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/docs/ZMK.md" style="text-decoration:none;color:inherit"><h3>docs/ZMK.md</h3><p>Why patching the stock firmware beat porting ZMK for this.</p></a>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="thanks">Acknowledgements</h2>
+<p>Built on earlier work by
+<a href="https://github.com/MostEmpire/telink-opensource-debugger">MostEmpire</a> (verified SWire timing and the flash-read sequence),
+<a href="https://github.com/pvvx">pvvx</a> (TLSRPGM and other Telink tools),
+<a href="https://github.com/scholzri/rainy75-zmk">scholzri</a> (the eVision chip table),
+<a href="https://github.com/goyamamoto/tc32-devtools">goyamamoto</a> (the TC32 opcode table and TC32 toolchain ports),
+the authors of the Ghidra TC32 modules, <a href="https://www.capstone-engine.org/">Capstone</a>, and
+<a href="https://github.com/earlephilhower/arduino-pico">arduino-pico</a>. The full list is in the
+<a href="https://github.com/alexbgreat/k733-rpn-numpad#acknowledgements">README</a>.</p>
+
+<footer>
+  MIT licensed, except the TC32 opcode table from tc32-devtools (Apache-2.0). Not affiliated with
+  Redragon, eVision or Telink; product names belong to their owners.
+  · <a href="https://github.com/alexbgreat/k733-rpn-numpad">github.com/alexbgreat/k733-rpn-numpad</a>
+</footer>
+</main>
+</div>
+</body>
+</html>

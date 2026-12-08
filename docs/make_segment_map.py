@@ -79,6 +79,7 @@ code{font-family:var(--f-mono);font-size:.92em}
 </style>
 <div class="wrap">
 <header>
+  <a href="./" style="color:var(--muted);text-decoration:none;font-size:14px">&larr; K733 RPN Numpad</a>
   <h1>K733 Segment Map</h1>
   <p class="lede">Which bit of the firmware's 13-byte display buffer drives each mark on the K733 COVE calculator glass, mapped on hardware from a calibration video. Hover or tap a segment to see what controls it.</p>
 </header>

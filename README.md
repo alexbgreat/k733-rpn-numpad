@@ -2,6 +2,12 @@
 
 <p align="center"><img src="docs/k733.png" alt="Redragon K733 COVE numpad" width="240"></p>
 
+<p align="center">
+  <b><a href="https://alexbgreat.github.io/k733-rpn-numpad/">Project write-up</a></b> ·
+  <b><a href="https://alexbgreat.github.io/k733-rpn-numpad/flasher/">Web flasher</a></b> ·
+  <b><a href="https://alexbgreat.github.io/k733-rpn-numpad/segment-map.html">Segment map</a></b>
+</p>
+
 Reverse engineering the **Redragon K733 COVE** numpad (a calculator numpad with a
 segment display and a knob) and patching its stock firmware to add an
 **RPN calculator mode**. The patch is flashed over plain USB, with no case opening.
