@@ -32,6 +32,7 @@ h2{font-family:var(--f-display);font-weight:600;font-size:1.2rem;margin:0 0 10px
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .glass{background:radial-gradient(120% 140% at 50% 0%,var(--glass-hi) 0%,var(--glass) 70%);border:1px solid var(--glass-edge);border-radius:14px;padding:18px}
 .glass svg{display:block;width:100%;height:auto}
+.glass{max-width:640px;margin-inline:auto;padding:12px 14px}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 button{font:inherit;cursor:pointer}
