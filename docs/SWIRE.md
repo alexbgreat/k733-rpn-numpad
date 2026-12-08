@@ -41,6 +41,12 @@ python -I test_codec.py
 
 *The K733 main board. The unpopulated 3-pin header in the bottom-right corner is boxed in red.*
 
+> **Pinout not documented.** The exact assignment of these three pins wasn't recorded
+> during the dump. **Ground** is easy to spot: its pad has a star-shaped (thermal relief)
+> pattern where it joins the surrounding ground plane. **SWS** is believed to be the pin
+> next to it, but that wasn't written down at the time. Check with a multimeter before
+> you connect anything: ground has continuity to the USB shield or the GND of a test point.
+
 ```
 GPIO2 ---------------- target SWS pad   <- the SWire pin (PICO_SWS_PIN)
 GPIO3 --[pull-up]----- target SWS pad   <- external pull-up, driven from a GPIO (PICO_PULLUP_PIN)
