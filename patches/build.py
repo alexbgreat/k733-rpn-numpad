@@ -4,7 +4,13 @@
   python patches/build.py [patch] [base.bin] [out.bin]
 
 patch selects the click handler: census (default), ramtest, stacktest, rpn. Output defaults
-to k733_<patch>.bin, base to k733_rpnname.bin.
+to k733_<patch>.bin. base defaults to k733_rpnname.bin if it exists, else k733_flash.bin.
+
+base may be your raw stock dump (k733_flash.bin, 512 KiB from tools/capture.py). Its
+firmware must be the known stock build (trailer CRC 0x8BFAD43F), or the build stops. The
+USB product string is then renamed "USB Numpad" -> "RPN Numpad" first, which gives exactly
+k733_rpnname.bin (CRC 0xCBC81E8C), the image proven on hardware. A base that already has
+the rename is used as is.
 
 Compiles patches/*.c + stub.S as Thumb-1 (ARMv4T; TC32 is Thumb-1 with the top
 5 bits of each halfword permuted), links into free flash at 0x1EB20, converts
@@ -28,6 +34,13 @@ OUT = os.path.join(HERE, "build")
 
 STOCK_SIZE = 0x1EB14
 CODE_BASE = 0x1EB20
+
+# Known images: trailer CRC (JAMCRC over [0, STOCK_SIZE-4)) of the stock firmware, and of
+# the stock firmware with the product string renamed. Both are proven on hardware.
+STOCK_CRC = 0x8BFAD43F
+RPNNAME_CRC = 0xCBC81E8C
+# The two UTF-16 copies of the product string "USB Numpad"; "USB" becomes "RPN".
+PRODUCT_STRINGS = (0x1EA32, 0x1EA66)
 CODE_LIMIT = 0x1FF00
 SIZE_FIELD = 0x18
 
@@ -127,13 +140,48 @@ def symbols(elf):
     return syms, maps
 
 
+def stock_crc(img):
+    """Trailer CRC of the stock-sized firmware, after checking it is valid."""
+    stored = struct.unpack_from("<I", img, STOCK_SIZE - 4)[0]
+    calc = (~zlib.crc32(bytes(img[:STOCK_SIZE - 4]))) & 0xFFFFFFFF
+    assert stored == calc, "base image trailer CRC is wrong (0x%08X stored, 0x%08X computed)" % (stored, calc)
+    return calc
+
+
+def rpnname_base(img, path):
+    """Return the base as k733_rpnname.bin: stock firmware with the product string renamed.
+
+    Accepts a raw stock dump (renames it) or an already renamed image (unchanged). Anything
+    else is refused: the hook addresses are only known for this exact firmware build."""
+    assert len(img) >= STOCK_SIZE and img[8:12] == b"KNLT", "%s is not a K733 flash image" % path
+    assert struct.unpack_from("<I", img, SIZE_FIELD)[0] == STOCK_SIZE,         "%s: firmware_size is not the stock 0x%X (already patched?)" % (path, STOCK_SIZE)
+    crc = stock_crc(img)
+    if crc == RPNNAME_CRC:
+        print("base: %s (already renamed to RPN Numpad)" % path)
+        return img
+    assert crc == STOCK_CRC, ("%s: firmware CRC 0x%08X is not the known stock build 0x%08X; "
+                              "the patch addresses would not match" % (path, crc, STOCK_CRC))
+    for off in PRODUCT_STRINGS:
+        assert bytes(img[off:off + 6]) == "USB".encode("utf-16-le"), "product string not at 0x%X" % off
+        img[off:off + 6] = "RPN".encode("utf-16-le")
+    struct.pack_into("<I", img, STOCK_SIZE - 4, (~zlib.crc32(bytes(img[:STOCK_SIZE - 4]))) & 0xFFFFFFFF)
+    assert stock_crc(img) == RPNNAME_CRC
+    print("base: %s (stock; renamed USB Numpad -> RPN Numpad, CRC 0x%08X)" % (path, RPNNAME_CRC))
+    return img
+
+
 def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "census"
     if name not in PATCHES:
         sys.exit("unknown patch %r; choose from %s" % (name, ", ".join(PATCHES)))
-    base = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "k733_rpnname.bin")
+    if len(sys.argv) > 2:
+        base = sys.argv[2]
+    else:
+        base = os.path.join(ROOT, "k733_rpnname.bin")
+        if not os.path.exists(base):
+            base = os.path.join(ROOT, "k733_flash.bin")
     out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "k733_%s.bin" % name)
-    img = bytearray(open(base, "rb").read())
+    img = rpnname_base(bytearray(open(base, "rb").read()), base)
     golden = bytes(img)
     assert struct.unpack_from("<I", img, SIZE_FIELD)[0] == STOCK_SIZE, "base image size field changed"
 

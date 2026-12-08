@@ -221,6 +221,8 @@ python tools/ota_reflash.py <image.bin>
 
 ## 3. Scripts
 
+Usage, expected output and troubleshooting for every tool: [tools/README.md](tools/README.md).
+
 | Script | Purpose |
 |---|---|
 | `tools/ota_reflash.py <img>` | **The flasher.** Arm, ack-driven stream, abort-before-commit, commit. |
@@ -232,7 +234,7 @@ python tools/ota_reflash.py <image.bin>
 | `tools/ota_noop_write.py` | All-0xFF no-op chunk (can't clear a bit) — pipeline probe. |
 | `tools/capture.py`, `tools/capture5.py` | SWire dump + multi-pass byte-for-byte verification. |
 | `analysis/tc32ann.py` | TC32 disassembler. |
-| `patches/build.py [census\|ramtest\|stacktest\|rpn]` | Build a code patch on top of `k733_rpnname.bin` → `k733_<patch>.bin` (compile, Thumb→TC32, hooks, size + CRC, changed-bytes check). |
+| `patches/build.py [census\|ramtest\|stacktest\|rpn] [base] [out]` | Build a code patch on top of `k733_rpnname.bin`, or a raw stock dump (renamed first; checked against stock CRC 0x8BFAD43F) → `k733_<patch>.bin` (compile, Thumb→TC32, hooks, size + CRC, changed-bytes check). |
 | `patches/census_decode.py` | Decode the census video into the segment map. |
 | `docs/make_segment_map.py` | Regenerate `docs/segment-map.html` from `analysis/segment_map.json`. |
 

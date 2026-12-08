@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""FULL OTA reflash of the verified golden image, ack-driven.
+"""Flash a K733 firmware image over the stock USB HID OTA protocol.
 
-Writes k733_flash.bin[0:firmware_size] back to the device over the stock HID
-OTA protocol, then commits. User has chosen this with the risks stated: base
-address B is unconfirmed and SWire write recovery is unproven.
+  python tools/ota_reflash.py <image.bin>        (default: k733_flash.bin)
 
-Two deliberate safety properties, neither of which is a step the user declined:
-  * the bytes are the IDENTICAL golden image, so every program is a no-op if B
-    is the live slot (writing a byte equal to what is there clears no bits);
-  * the upload is ack-driven and ABORTS before commit if any chunk fails to
-    ack, so a corrupt upload is never committed.
+The image may be a full 512 KiB dump or just the firmware; only
+image[0:firmware_size] is sent. Before anything is sent to the device, the image is
+checked: KNLT marker, firmware_size rules ((size & 0xF) == 4, <= 0x40000) and the
+JAMCRC trailer.
+
+Arm (0xFF01), then every 16-byte chunk in order, following the device's
+next-index acks. If any chunk is not acknowledged the upload ABORTS before the
+commit, so a corrupt upload is never installed (replug to get the calculator
+back). The device itself also checks each chunk's CRC16, reads each chunk back,
+and checks the whole-image CRC32 before it will accept the final chunk. Only
+then is commit (0xFF02) sent: the device switches to the new image and reboots.
+
+Requires the hidapi package (pip install hidapi).
 """
 import struct, sys, time, hid
 
@@ -17,7 +23,23 @@ VID, PID, REPORT_ID, REPORT_LEN = 0x320F, 0x509D, 0x05, 33
 CMD_START, CMD_END = 0xFF01, 0xFF02
 import sys as _s
 IMG = open(_s.argv[1] if len(_s.argv) > 1 else "k733_flash.bin", "rb").read()
-SIZE = struct.unpack_from("<I", IMG, 0x18)[0]      # 0x1EB14
+SIZE = struct.unpack_from("<I", IMG, 0x18)[0]      # 0x1EB14 stock
+
+
+def check_image():
+    """Refuse anything the device would reject, before the device is touched."""
+    import zlib
+    if IMG[8:12] != b"KNLT":
+        return "no KNLT marker at 0x8: not a K733 firmware image"
+    if SIZE & 0xF != 4 or SIZE > 0x40000:
+        return f"firmware_size 0x{SIZE:X} fails (size & 0xF) == 4 and <= 0x40000"
+    if SIZE > len(IMG):
+        return f"firmware_size 0x{SIZE:X} is past the end of the file"
+    stored = struct.unpack_from("<I", IMG, SIZE - 4)[0]
+    calc = (~zlib.crc32(IMG[:SIZE - 4])) & 0xFFFFFFFF
+    if stored != calc:
+        return f"trailer CRC 0x{stored:08X} != computed 0x{calc:08X}"
+    return None
 LAST = SIZE // 16                                   # 7857
 NCHUNK = LAST + 1
 
@@ -50,6 +72,9 @@ def present():
 
 
 def main():
+    bad = check_image()
+    if bad:
+        return f"image rejected, nothing sent: {bad}"
     print(f"image {SIZE} bytes, {NCHUNK} chunks (0..{LAST}), image-crc "
           + " ".join(f"{b:02X}" for b in IMG[SIZE-4:SIZE]))
     print(f"collections before: {present()}")

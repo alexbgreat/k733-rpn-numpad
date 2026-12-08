@@ -161,14 +161,18 @@ that copy comes from a one-time SWire dump.</div>
   <li><strong>Dump your keypad's flash</strong> with the SWire probe: a Raspberry Pi Pico 2 W
   running <code>src/</code>, wired to the SWS pad, and <code>tools/capture.py</code> on the PC.
   Keep this file safe: it is your way back to stock. See <a href="#dump">Dumping the flash</a>.</li>
-  <li><strong>Build the patched image.</strong> Make the product-string variant described in HANDOFF §2.3, then:
-  <pre><code>python patches/build.py rpn k733_rpnname.bin k733_rpn.bin</code></pre>
-  <code>build.py</code> compiles the patch, converts it to TC32, installs the hooks, fixes the size
-  field and CRC, and checks that nothing else changed.</li>
+  <li><strong>Build the patched image</strong> straight from your dump:
+  <pre><code>python patches/build.py rpn k733_flash.bin k733_rpn.bin</code></pre>
+  <code>build.py</code> checks the dump holds the known stock firmware, renames the USB product
+  string to "RPN Numpad", compiles the patch, converts it to TC32, installs the hooks, fixes the
+  size field and CRC, and checks that nothing else changed. From a stock dump the result is
+  byte-identical to the image running on the author's numpad.</li>
   <li><strong>Flash it</strong> with the <a href="flasher/">web flasher</a> (desktop Chrome or Edge)
   or from Python:
   <pre><code>python tools/ota_reflash.py k733_rpn.bin</code></pre>
-  It takes about 16 seconds. The numpad reboots and comes back as <em>RPN Numpad</em>.</li>
+  It takes about 16 seconds. The numpad reboots and comes back as <em>RPN Numpad</em>.
+  <a href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/tools/README.md">tools/README.md</a>
+  covers the flasher's output, error messages, and the other USB tools.</li>
   <li><strong>To go back to stock</strong>, flash your original dump the same way.</li>
 </ol>
 <div class="note warn"><strong>At your own risk.</strong> The updater verifies every chunk and the
@@ -276,7 +280,10 @@ image's last 4 bytes). So an acknowledgement of the final chunk means the device
 whole image. The flashers follow those acknowledgements and stop before the commit if anything is
 off, so a bad upload is never installed. Unknown commands make it reboot, so the tools never send
 anything else.</p>
-<p>Details: HANDOFF.md §2 and <a href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/analysis/OTA.md">analysis/OTA.md</a>.</p>
+<p>The scripts that established all this, from a read-only probe to the reboot test and a write
+that can't change any bits, are described in
+<a href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/tools/README.md">tools/README.md</a>.
+Details: HANDOFF.md §2 and <a href="https://github.com/alexbgreat/k733-rpn-numpad/blob/main/analysis/OTA.md">analysis/OTA.md</a>.</p>
 
 <!-- ============================================================ -->
 <h2 id="patching">Patching it in</h2>

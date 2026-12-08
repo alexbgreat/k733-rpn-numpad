@@ -55,7 +55,7 @@ dump (see [Building](#building)).
 | [HANDOFF.md](HANDOFF.md) | **Start here.** Memory map, flash regions, address map for the patch, full OTA procedure, safety notes. |
 | [RPN.md](RPN.md) | RPN mode: behaviour, RAM layout, hooks, how it was built. |
 | `src/`, `platformio.ini`, `swire.pio`, `test_codec.py` | The SWire probe firmware (PlatformIO, Pico 2 W). See [docs/SWIRE.md](docs/SWIRE.md). |
-| `tools/` | Host scripts: `capture*.py` (dump via the probe), `ota_reflash.py` (USB flasher), the OTA experiments, `hid/` (USB/HID descriptor dumpers). |
+| `tools/` | Host scripts: `capture*.py` (dump via the probe), `ota_reflash.py` (USB flasher), the OTA experiments, `hid/` (USB/HID descriptor dumpers). **[tools/README.md](tools/README.md)** explains each one and how to use it. |
 | `analysis/` | `tc32ann.py` (TC32 disassembler), `scan.py`, [DECOMP.md](analysis/DECOMP.md) (firmware map), [OTA.md](analysis/OTA.md), annotated listings. |
 | `patches/` | RPN mode sources (`rpn.c`, `menu.c`, `disp.c`, `nv.c`, hooks in `*.S`), linker script, and `build.py`. |
 | `flasher/` | WebHID flasher page template, builder and changelog. `docs/flasher/` is the hosted build, with no firmware bundled. |
@@ -69,19 +69,23 @@ GCC that PlatformIO installs when you build the probe (`build.py` looks for it u
 `~/.platformio/packages/toolchain-rp2040-earlephilhower`).
 
 ```powershell
-python patches/build.py rpn k733_rpnname.bin k733_rpn.bin
+python patches/build.py rpn k733_flash.bin k733_rpn.bin
 ```
 
-`build.py` compiles the patch as Thumb, translates it to TC32, links it in after the
-stock image, installs the hooks, updates the size field and the image CRC, and
-checks that only the intended bytes changed. `k733_rpnname.bin` is the stock image
-with the USB product string changed to `RPN Numpad` (HANDOFF §2.3).
+`build.py` takes your raw dump as is. It first checks the firmware is the known stock
+build (CRC `0x8BFAD43F`), since the patch's hook addresses only fit that build, and renames
+the USB product string to `RPN Numpad`. Then it compiles the patch as Thumb, translates it
+to TC32, links it in after the stock image, installs the hooks, updates the size field and
+the image CRC, and checks that only the intended bytes changed. Built from a stock dump, the
+output is byte-identical to the image running on the author's numpad.
 
 ## Flashing
 
 ```powershell
 python tools/ota_reflash.py k733_rpn.bin
 ```
+
+See [tools/README.md](tools/README.md) for what it prints and what to do if it stops.
 
 Or use the **[web flasher](https://alexbgreat.github.io/k733-rpn-numpad/flasher/)**
 in desktop Chrome or Edge (it uses WebHID). It bundles no firmware: pick the image
