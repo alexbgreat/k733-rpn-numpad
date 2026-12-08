@@ -67,8 +67,12 @@ only one program can hold the serial port.
 
 ## 3. Wire it to the numpad
 
-Open the numpad to reach the main board. The connection point is the unpopulated **3-pin header in
-the bottom-right corner** of the board (boxed in the photo).
+**Opening the case:** the screws are under the rubber feet on the bottom. Don't peel the feet off:
+press into the rubber with a thumbnail to feel the indentation over each screw, so you only have
+to get at that one spot. Taking the whole foot off tends to ruin its adhesive.
+
+With the case open, the connection point is the unpopulated **3-pin header in the bottom-right
+corner** of the main board (boxed in the photo).
 
 ![K733 main board with the 3-pin header boxed](docs/board_pins.png)
 
