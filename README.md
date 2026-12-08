@@ -16,7 +16,9 @@ What this repo contains:
   read twice and checked. Six separate dumps matched byte for byte.
 - **Firmware analysis**: a TC32 disassembler (TC32 is Thumb-1 with permuted
   opcode bits) and notes mapping the calculator, display, keyscan, knob,
-  settings storage and the USB OTA updater.
+  settings storage and the USB OTA updater. Includes an
+  **[interactive display segment map](https://alexbgreat.github.io/k733-rpn-numpad/segment-map.html)**
+  showing which firmware bit lights each segment, mapped on hardware.
 - **The stock USB HID OTA protocol**, worked out from the firmware and proven
   on hardware, plus a Python flasher and a browser (WebHID) flasher.
 - **RPN mode**: C/assembly patches linked into free flash after the stock image,
