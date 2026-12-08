@@ -225,6 +225,7 @@ python tools/ota_reflash.py <image.bin>
 |---|---|
 | `tools/ota_reflash.py <img>` | **The flasher.** Arm, ack-driven stream, abort-before-commit, commit. |
 | `flasher/k733-flasher.html` | Same protocol in a single self-contained WebHID page (Chrome/Edge, open from disk). Embeds `k733_rpn.bin` + stock, so it is git-ignored. Regenerate with `python flasher/make_flasher.py` after rebuilding an image. |
+| `docs/flasher/` | Public build of the same page (`python flasher/make_flasher.py --public docs/flasher`): no images bundled, the user picks a file. Served by GitHub Pages. |
 | `tools/ota_probe.py` | Enumerate the 7 collections, send 0xFF00, sweep for a reply. |
 | `tools/ota_control.py`, `tools/ota_control2.py` | The reboot-oracle experiments that proved the magic gate and command dispatch. |
 | `tools/ota_arm.py` | Arm and read the status reply (found the reply channel). |

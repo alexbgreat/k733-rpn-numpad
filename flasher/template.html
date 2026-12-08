@@ -237,7 +237,7 @@ function renderChangelog() {
     const title = document.createElement("span");
     title.textContent = e.head;
     head.appendChild(title);
-    for (const im of IMAGES)
+    for (const im of [...IMAGES, { id: "custom", name: "your file" }])
       if (e.crc !== null && prepared[im.id] && prepared[im.id].crc === e.crc) {
         const tag = document.createElement("span");
         tag.className = "cl-tag";
@@ -286,6 +286,19 @@ for (const [i, im] of IMAGES.entries()) {
   }
 }
 selected = IMAGES[0]?.id ?? null;
+if (!IMAGES.length) {
+  // Public build: no firmware is bundled. The user brings an image built from their own dump.
+  document.querySelector('input[value="custom"]').checked = true;
+  selected = "custom";
+  const note = document.createElement("p");
+  note.className = "warn";
+  note.style.marginBottom = "10px";
+  note.innerHTML = 'No firmware is bundled with this page. Choose an image you built from your own ' +
+    'dump with <code>patches/build.py</code>, or your original dump to go back to stock. ' +
+    'Either a full 512 KiB dump or a trimmed image works. See the ' +
+    '<a href="https://github.com/alexbgreat/k733-rpn-numpad">project README</a>.';
+  $("images").appendChild(note);
+}
 
 document.querySelectorAll('input[name="img"]').forEach(r =>
   r.addEventListener("change", () => { selected = r.value; refresh(); }));

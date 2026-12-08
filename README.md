@@ -52,7 +52,7 @@ dump (see [Building](#building)).
 | `tools/` | Host scripts: `capture*.py` (dump via the probe), `ota_reflash.py` (USB flasher), the OTA experiments, `hid/` (USB/HID descriptor dumpers). |
 | `analysis/` | `tc32ann.py` (TC32 disassembler), `scan.py`, [DECOMP.md](analysis/DECOMP.md) (firmware map), [OTA.md](analysis/OTA.md), annotated listings. |
 | `patches/` | RPN mode sources (`rpn.c`, `menu.c`, `disp.c`, `nv.c`, hooks in `*.S`), linker script, and `build.py`. |
-| `flasher/` | WebHID flasher page template, builder and changelog. |
+| `flasher/` | WebHID flasher page template, builder and changelog. `docs/flasher/` is the hosted build, with no firmware bundled. |
 | `docs/` | SWire probe notes, Ghidra/TC32 decompiler notes, ZMK assessment, display segment map. |
 
 ## Building
@@ -77,8 +77,9 @@ with the USB product string changed to `RPN Numpad` (HANDOFF §2.3).
 python tools/ota_reflash.py k733_rpn.bin
 ```
 
-Or build the browser flasher (`python flasher/make_flasher.py`) and open it in
-Chrome or Edge. To go back to stock, flash your original dump:
+Or use the **[web flasher](https://alexbgreat.github.io/k733-rpn-numpad/flasher/)**
+in desktop Chrome or Edge (it uses WebHID). It bundles no firmware: pick the image
+you built, and it checks the image's size field and CRC before it sends anything. To go back to stock, flash your original dump:
 `python tools/ota_reflash.py k733_flash.bin`. HANDOFF §2 explains the protocol
 and what the bootloader checks before it switches to the new image.
 

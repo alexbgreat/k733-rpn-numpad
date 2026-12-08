@@ -3,12 +3,16 @@
 
   python flasher/make_flasher.py [out.html]
   python flasher/make_flasher.py --split DIR
+  python flasher/make_flasher.py --public DIR
 
 Packages the current RPN image and the stock golden image (for restore), trimmed to
 firmware_size. By default they are embedded as base64 in one page (flasher/k733-flasher.html).
 With --split, DIR gets index.html plus the trimmed images as .bin files, which the page
 fetches by relative path (for hosting on any static web server).
-flasher/CHANGELOG.txt is embedded too, or copied into DIR with --split.
+With --public, DIR gets index.html and the changelog but NO firmware: the page only flashes a
+file the user picks (an image built from their own dump). This is what docs/flasher/ is, as
+served by GitHub Pages.
+flasher/CHANGELOG.txt is embedded too, or copied into DIR with --split / --public.
 """
 import base64
 import datetime
@@ -43,6 +47,13 @@ def trimmed(path):
 def main():
     args = sys.argv[1:]
     split = None
+    public = False
+    if args[:1] == ["--public"]:
+        # No firmware bundled: the page only flashes a file the user picks.
+        if len(args) != 2:
+            sys.exit("usage: make_flasher.py --public DIR")
+        public = True
+        args = ["--split", args[1]]
     if args[:1] == ["--split"]:
         if len(args) != 2:
             sys.exit("usage: make_flasher.py --split DIR")
@@ -59,7 +70,7 @@ def main():
     built = f"{datetime.date.today().isoformat()} from {rev}"
 
     images = []
-    for ident, path, name, desc in IMAGES:
+    for ident, path, name, desc in ([] if public else IMAGES):
         img = trimmed(path)
         entry = {"id": ident, "name": name, "desc": f"{desc} ({path})"}
         if split:

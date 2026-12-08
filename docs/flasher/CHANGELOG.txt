@@ -1,0 +1,37 @@
+# K733 RPN Numpad firmware - changelog, newest first.
+# Format: a "== date · CRC xxxxxxxx" line starts each release; "- " lines are its changes.
+# The CRC is the image trailer CRC the flasher page shows, so the page can mark
+# which entry matches the image it offers. Lines starting with # are ignored.
+
+== 2026-11-25 · CRC 3B61A941
+- No separate entry line: X is the number you are typing, like a classic HP calculator.
+- Enter copies X into Y (the first separator lights) and the next number you type
+  replaces X. Typing after a result pushes the result up to Y first.
+- Backspacing the whole number, or AC while typing, puts X back as it was.
+- Separators count the values beneath X: separator 1 = Y, and so on; all 7 = 7 or more.
+- Scrolling numbers levels from Y = 1, so the level shown matches the blinking separator.
+
+== 2026-11-25 · CRC 88CC54C9
+- Stack separators now count the values beneath the display: the values under X,
+  or the whole stack while you type a number. Separator 1 means "there's a Y";
+  the first 8 levels are shown exactly, all 7 lit means 7 or more.
+- While scrolling the stack, level L blinks separator L-1 (separator 7 for level 8 and deeper).
+
+== 2026-11-25 · CRC 5F84E626
+- The Num Lock key does nothing in calculator mode, so it no longer flips the
+  computer's Num Lock. In PC mode it works as before.
+
+== 2026-11-25 · CRC 930A9D43
+- Stack separators match the stack position: separators 1-6 are levels 1-6 exactly,
+  separator 7 is level 7 and deeper (was a log scale).
+
+== 2026-11-25 · CRC B7F6D1A4
+- First release: RPN mode inside calculator (CAL) mode.
+- Knob click opens a menu: rPn on/oFF, nEG, SUUAP, roLL, CLr, ESC. Long press
+  still adjusts the backlight.
+- 200-level stack; knob turn scrolls it. Enter pushes / DUP / PICK, Backspace edits
+  or DROPs, AC cancels or clears. Err 1-5 for too few values, divide by zero,
+  stack full, memory guard, square root of a negative number.
+- SEND types the value on screen.
+- RPN on/off is remembered across unplugging.
+- PC mode is unchanged from stock.
