@@ -37,6 +37,10 @@ python -I test_codec.py
 
 ## Hardware: Raspberry Pi Pico 2 W
 
+![K733 main board with the unpopulated 3-pin header boxed in red](board_pins.png)
+
+*The K733 main board. The unpopulated 3-pin header in the bottom-right corner is boxed in red.*
+
 ```
 GPIO2 ---------------- target SWS pad   <- the SWire pin (PICO_SWS_PIN)
 GPIO3 --[pull-up]----- target SWS pad   <- external pull-up, driven from a GPIO (PICO_PULLUP_PIN)
