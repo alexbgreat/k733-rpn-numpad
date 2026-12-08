@@ -23,8 +23,8 @@ Steps 1–5 need the case open, **once**. After that, every build is flashed ove
 - A Redragon K733 COVE numpad (USB ID `320F:509D`).
 - A **Raspberry Pi Pico 2 W** (RP2350). The probe is built for this board.
 - Three short wires. Keep them short: wire capacitance is what limits the signal.
-- A **1 kΩ resistor** (recommended). Without it the probe falls back to the RP2350's weak
-  internal pull-up and has to run much slower.
+- A **1 kΩ resistor**. The working dump was taken with one fitted. Without it the probe
+  falls back to the RP2350's weak internal pull-up and has to run much slower.
 - Two USB cables: one for the Pico, one for the numpad.
 - A multimeter, to find ground on the board.
 

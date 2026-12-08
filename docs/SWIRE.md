@@ -49,14 +49,15 @@ python -I test_codec.py
 
 ```
 GPIO2 ---------------- target SWS pad   <- the SWire pin (PICO_SWS_PIN)
-GPIO3 --[pull-up]----- target SWS pad   <- external pull-up, driven from a GPIO (PICO_PULLUP_PIN)
+GPIO3 --[1 kΩ]-------- target SWS pad   <- external pull-up, driven from a GPIO (PICO_PULLUP_PIN)
 GND ------------------ target GND       <- keep this short and solid
 ```
 
 Pin numbers are in `src/swire.h`. Drive the pull-up from a GPIO rather than tying
 it to 3V3, so it can go high-impedance while the target is unpowered. Otherwise it
 leaks current into the dead target through the SWS pad's ESD diode. The internal
-RP2350 pull-up is far too weak for a 222 ns unit, so it has to be external.
+RP2350 pull-up is far too weak for a 222 ns unit, so it has to be external. The
+successful dump used a 1 kΩ resistor here.
 
 A solid ground return and firm contact on the SWS connector mattered more than
 anything else. Both faults showed up as bursty, chunk-sized corruption that got
