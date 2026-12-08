@@ -1,0 +1,116 @@
+﻿0000bc5c  c8 a0       movs     r0, #0xc8                
+0000bc5e  80 f0       lsls     r0, r0, #2               
+0000bc60  01 a1       movs     r1, #1                   
+0000bc62  22 ec       adds     r2, r4, #0               
+0000bc64  08 90 5c 9d bl       #0x14720                 
+0000bc68  0f 0b       ldr      r3, [pc, #0x3c]          ; [0bca8] = 0x00800598 REG
+0000bc6a  1b 48       ldrb     r3, [r3]                 
+0000bc6c  da f6       lsls     r2, r3, #0x1b            
+0000bc6e  da c4       bmi      #0xbc26                  
+0000bc70  c4 a0       movs     r0, #0xc4                
+0000bc72  80 f0       lsls     r0, r0, #2               
+0000bc74  01 a1       movs     r1, #1                   
+0000bc76  22 ec       adds     r2, r4, #0               
+0000bc78  08 90 52 9d bl       #0x14720                 
+0000bc7c  0a 0b       ldr      r3, [pc, #0x28]          ; [0bca8] = 0x00800598 REG
+0000bc7e  1b 48       ldrb     r3, [r3]                 
+0000bc80  5a f7       lsls     r2, r3, #0x1d            
+0000bc82  da c4       bmi      #0xbc3a                  
+0000bc84  c1 a0       movs     r0, #0xc1                
+0000bc86  80 f0       lsls     r0, r0, #2               
+0000bc88  01 a1       movs     r1, #1                   
+0000bc8a  22 ec       adds     r2, r4, #0               
+0000bc8c  08 90 48 9d bl       #0x14720                 
+0000bc90  06 0b       ldr      r3, [pc, #0x18]          ; [0bcac] = 0x00800588 REG
+0000bc92  1b 48       ldrb     r3, [r3]                 
+0000bc94  da f6       lsls     r2, r3, #0x1b            
+0000bc96  da c5       bpl      #0xbc4e                  
+0000bc98  88 a0       movs     r0, #0x88                
+0000bc9a  40 f0       lsls     r0, r0, #1               
+0000bc9c  00 a1       movs     r1, #0                   
+0000bc9e  22 ec       adds     r2, r4, #0               
+0000bca0  08 90 3e 9d bl       #0x14720                 
+0000bca4  d9 87       b        #0xbc5a                  
+0000bca6  c0 46       strb     r0, [r0, #0x1b]          
+0000bca8  98 05       cmp      r8, r3                   
+0000bcaa  80 00       lsls     r0, r0                   
+0000bcac  88 05       cmp      r8, r1                   
+0000bcae  80 00       lsls     r0, r0                   
+0000bcb0  00 65       push     {lr}                     
+0000bcb2  27 0b       ldr      r3, [pc, #0x9c]          ; [0bd50] = 0x00800598 REG
+0000bcb4  1b 48       ldrb     r3, [r3]                 
+0000bcb6  9a f6       lsls     r2, r3, #0x1a            
+0000bcb8  24 c5       bpl      #0xbd04                  
+0000bcba  c8 a0       movs     r0, #0xc8                
+0000bcbc  80 f0       lsls     r0, r0, #2               
+0000bcbe  00 a1       movs     r1, #0                   
+0000bcc0  01 a2       movs     r2, #1                   
+0000bcc2  08 90 2d 9d bl       #0x14720                 
+0000bcc6  22 0b       ldr      r3, [pc, #0x88]          ; [0bd50] = 0x00800598 REG
+0000bcc8  1b 48       ldrb     r3, [r3]                 
+0000bcca  da f6       lsls     r2, r3, #0x1b            
+0000bccc  24 c5       bpl      #0xbd18                  
+0000bcce  c4 a0       movs     r0, #0xc4                
+0000bcd0  80 f0       lsls     r0, r0, #2               
+0000bcd2  00 a1       movs     r1, #0                   
+0000bcd4  01 a2       movs     r2, #1                   
+0000bcd6  08 90 23 9d bl       #0x14720                 
+0000bcda  1d 0b       ldr      r3, [pc, #0x74]          ; [0bd50] = 0x00800598 REG
+0000bcdc  1b 48       ldrb     r3, [r3]                 
+0000bcde  5a f7       lsls     r2, r3, #0x1d            
+0000bce0  24 c5       bpl      #0xbd2c                  
+0000bce2  c1 a0       movs     r0, #0xc1                
+0000bce4  80 f0       lsls     r0, r0, #2               
+0000bce6  00 a1       movs     r1, #0                   
+0000bce8  01 a2       movs     r2, #1                   
+0000bcea  08 90 19 9d bl       #0x14720                 
+0000bcee  19 0b       ldr      r3, [pc, #0x64]          ; [0bd54] = 0x00800588 REG
+0000bcf0  1b 48       ldrb     r3, [r3]                 
+0000bcf2  da f6       lsls     r2, r3, #0x1b            
+0000bcf4  24 c4       bmi      #0xbd40                  
+0000bcf6  88 a0       movs     r0, #0x88                
+0000bcf8  40 f0       lsls     r0, r0, #1               
+0000bcfa  01 a1       movs     r1, #1                   
+0000bcfc  01 a2       movs     r2, #1                   
+0000bcfe  08 90 0f 9d bl       #0x14720                 
+0000bd02  00 6d       pop      {pc}                     
+0000bd04  c8 a0       movs     r0, #0xc8                
+0000bd06  80 f0       lsls     r0, r0, #2               
+0000bd08  01 a1       movs     r1, #1                   
+0000bd0a  01 a2       movs     r2, #1                   
+0000bd0c  08 90 08 9d bl       #0x14720                 
+0000bd10  0f 0b       ldr      r3, [pc, #0x3c]          ; [0bd50] = 0x00800598 REG
+0000bd12  1b 48       ldrb     r3, [r3]                 
+0000bd14  da f6       lsls     r2, r3, #0x1b            
+0000bd16  da c4       bmi      #0xbcce                  
+0000bd18  c4 a0       movs     r0, #0xc4                
+0000bd1a  80 f0       lsls     r0, r0, #2               
+0000bd1c  01 a1       movs     r1, #1                   
+0000bd1e  01 a2       movs     r2, #1                   
+0000bd20  08 90 fe 9c bl       #0x14720                 
+0000bd24  0a 0b       ldr      r3, [pc, #0x28]          ; [0bd50] = 0x00800598 REG
+0000bd26  1b 48       ldrb     r3, [r3]                 
+0000bd28  5a f7       lsls     r2, r3, #0x1d            
+0000bd2a  da c4       bmi      #0xbce2                  
+0000bd2c  c1 a0       movs     r0, #0xc1                
+0000bd2e  80 f0       lsls     r0, r0, #2               
+0000bd30  01 a1       movs     r1, #1                   
+0000bd32  01 a2       movs     r2, #1                   
+0000bd34  08 90 f4 9c bl       #0x14720                 
+0000bd38  06 0b       ldr      r3, [pc, #0x18]          ; [0bd54] = 0x00800588 REG
+0000bd3a  1b 48       ldrb     r3, [r3]                 
+0000bd3c  da f6       lsls     r2, r3, #0x1b            
+0000bd3e  da c5       bpl      #0xbcf6                  
+0000bd40  88 a0       movs     r0, #0x88                
+0000bd42  40 f0       lsls     r0, r0, #1               
+0000bd44  00 a1       movs     r1, #0                   
+0000bd46  01 a2       movs     r2, #1                   
+0000bd48  08 90 ea 9c bl       #0x14720                 
+0000bd4c  d9 87       b        #0xbd02                  
+0000bd4e  c0 46       strb     r0, [r0, #0x1b]          
+0000bd50  98 05       cmp      r8, r3                   
+0000bd52  80 00       lsls     r0, r0                   
+0000bd54  88 05       cmp      r8, r1                   
+0000bd56  80 00       lsls     r0, r0                   
+0000bd58  f0 65       push     {r4, r5, r6, r7, lr}     
+0000bd5a  5f 06       mov      r7, fp                   

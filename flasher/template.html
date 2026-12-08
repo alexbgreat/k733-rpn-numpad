@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K733 firmware flasher</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f5f2; --fg: #1d1d1b; --muted: #6b6a66; --card: #fff; --line: #dedbd4;
+    --accent: #c2410c; --ok: #15803d; --bad: #b91c1c; --bar: #e9e6df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --fg: #ecebe7; --muted: #9c9a94; --card: #1f1f1d; --line: #33322f;
+            --accent: #fb923c; --ok: #4ade80; --bad: #f87171; --bar: #2b2a27; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+            padding: 18px 20px; margin-bottom: 14px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+       margin: 0 0 12px; font-weight: 600; }
+  label.img { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px;
+              border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+  label.img:has(input:checked) { border-color: var(--accent); }
+  label.img input { margin-top: 4px; accent-color: var(--accent); }
+  .name { font-weight: 600; }
+  .meta { color: var(--muted); font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .status { color: var(--muted); }
+  .status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+  .bar { height: 8px; background: var(--bar); border-radius: 4px; overflow: hidden; margin: 14px 0 6px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .1s linear; }
+  pre#log { margin: 0; max-height: 220px; overflow: auto; white-space: pre-wrap;
+            font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--muted); }
+  .warn { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; color: var(--muted); margin: 0; }
+  #changelog { max-height: 320px; overflow: auto; }
+  .cl-entry { padding: 10px 0; border-top: 1px solid var(--line); }
+  .cl-entry:first-child { border-top: 0; padding-top: 0; }
+  .cl-head { font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .cl-head .meta { font-weight: 400; }
+  .cl-tag { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+            border: 1px solid var(--accent); color: var(--accent); }
+  .cl-entry ul { margin: 6px 0 0; padding-left: 20px; }
+  .cl-entry li { margin: 2px 0; }
+  #unsupported { display: none; }
+  #unsupported.show { display: block; border-color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>K733 firmware flasher</h1>
+  <p class="sub">Redragon K733 COVE numpad · USB HID OTA (report 5) over WebHID · built __BUILT__</p>
+
+  <section id="unsupported">
+    <h2>Browser not supported</h2>
+    <p style="margin:0">This page needs WebHID: desktop Chrome, Edge or Opera, opened from a
+    <code>file://</code> path or over HTTPS. Firefox and Safari don't implement it.</p>
+  </section>
+
+  <section>
+    <h2>1 · Image</h2>
+    <div id="images"></div>
+    <label class="img">
+      <input type="radio" name="img" value="custom">
+      <div><div class="name">Custom .bin</div>
+        <div class="meta"><input type="file" id="file" accept=".bin"></div>
+        <div class="meta" id="custom-meta"></div></div>
+    </label>
+  </section>
+
+  <section>
+    <h2>Changelog</h2>
+    <div id="changelog"><span class="status">Loading…</span></div>
+  </section>
+
+  <section>
+    <h2>2 · Device</h2>
+    <div class="row">
+      <button id="connect">Connect numpad</button>
+      <span class="status" id="dev">Not connected. Plug the numpad in by USB cable (not the dongle).</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>3 · Flash</h2>
+    <p class="warn">Arming halts the calculator. Every chunk must be acknowledged before the
+    commit is sent, so a failed upload is never installed — just replug and try again.
+    Once committed, the numpad reboots into the new image.</p>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="row" style="justify-content:space-between">
+      <span class="status" id="prog">Idle</span>
+      <button class="primary" id="flash" disabled>Flash</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Log</h2>
+    <pre id="log"></pre>
+  </section>
+</main>
+
+<script>
+"use strict";
+// Images: { id, name, desc, b64 } embedded, or { id, name, desc, url } fetched from a
+// path relative to this page — generated by flasher/make_flasher.py
+const IMAGES = __IMAGES__;
+// Changelog: { text } embedded, or { url } fetched relative to this page (flasher/CHANGELOG.txt)
+const CHANGELOG = __CHANGELOG__;
+
+const VID = 0x320F, PID = 0x509D, REPORT_ID = 5, PAYLOAD_LEN = 32;
+const CMD_START = 0xFF01, CMD_END = 0xFF02;
+const MAGIC = [0x04, 0x52, 0x28, 0x00];
+const ACK_TIMEOUT = 1000;
+
+const $ = id => document.getElementById(id);
+const log = msg => { const l = $("log"); l.textContent += msg + "\n"; l.scrollTop = l.scrollHeight; };
+const hex = (n, w = 4) => "0x" + n.toString(16).toUpperCase().padStart(w, "0");
+
+// ---------- image handling ----------
+function b64ToBytes(b64) {
+  const s = atob(b64), a = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+  return a;
+}
+
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+// JAMCRC = CRC-32 without the final XOR (what the bootloader checks)
+function jamcrc(buf) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < buf.length; i++) c = CRC32_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return c >>> 0;
+}
+
+function crc16modbus(buf) {
+  let crc = 0xFFFF;
+  for (const b of buf) {
+    crc ^= b;
+    for (let k = 0; k < 8; k++) crc = crc & 1 ? (crc >>> 1) ^ 0xA001 : crc >>> 1;
+  }
+  return crc;
+}
+
+async function sha256(buf) {
+  if (!crypto.subtle) return "(unavailable: insecure context)";
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", buf));
+  return [...h].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Validate a raw flash image (full 512 KiB dump or just the firmware) and return the part to send.
+function checkImage(raw) {
+  if (raw.length < 0x20) throw new Error("file too small");
+  const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+  const magic = String.fromCharCode(...raw.subarray(8, 12));
+  if (magic !== "KNLT") throw new Error(`no KNLT marker at 0x8 (found "${magic}")`);
+  const size = dv.getUint32(0x18, true);
+  if ((size & 0xF) !== 4) throw new Error(`firmware_size ${hex(size, 5)} fails (size & 0xF) == 4`);
+  if (size > 0x40000) throw new Error(`firmware_size ${hex(size, 5)} exceeds 0x40000`);
+  if (size > raw.length) throw new Error(`firmware_size ${hex(size, 5)} is past end of file`);
+  const img = raw.slice(0, size);
+  const stored = dv.getUint32(size - 4, true), calc = jamcrc(img.subarray(0, size - 4));
+  if (stored !== calc) throw new Error(`trailer CRC ${hex(stored, 8)} != computed ${hex(calc, 8)}`);
+  return { img, size, crc: calc };
+}
+
+const prepared = {};   // id -> { img, size, crc, sha }
+let selected = null;
+
+async function prepare(id, raw, metaEl) {
+  try {
+    const p = checkImage(raw);
+    p.sha = await sha256(p.img);
+    prepared[id] = p;
+    metaEl.textContent = `${p.size} bytes · ${Math.floor(p.size / 16) + 1} chunks · CRC ${hex(p.crc, 8)} · sha256 ${p.sha.slice(0, 16)}…`;
+  } catch (e) {
+    delete prepared[id];
+    metaEl.textContent = "Rejected: " + e.message;
+    metaEl.style.color = "var(--bad)";
+  }
+  refresh();
+  renderChangelog();
+}
+
+// ---------- changelog ----------
+// "== <date> · CRC xxxxxxxx" starts an entry, "- " starts an item, other lines continue
+// the previous item, "#" lines and blank lines are ignored.
+let changelog = null;   // [{ head, crc, items }], or null while loading
+let changelogError = null;
+
+function parseChangelog(text) {
+  const entries = [];
+  let cur = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("==")) {
+      const head = line.replace(/^=+\s*/, "");
+      const m = head.match(/CRC\s+([0-9A-Fa-f]{8})/);
+      cur = { head, crc: m ? parseInt(m[1], 16) >>> 0 : null, items: [] };
+      entries.push(cur);
+    } else if (cur && line.startsWith("- ")) {
+      cur.items.push(line.slice(2));
+    } else if (cur && cur.items.length) {
+      cur.items[cur.items.length - 1] += " " + line;
+    }
+  }
+  return entries;
+}
+
+function renderChangelog() {
+  const box = $("changelog");
+  if (changelogError) { box.innerHTML = ""; const s = document.createElement("span");
+    s.className = "status bad"; s.textContent = changelogError; box.appendChild(s); return; }
+  if (!changelog) return;
+  box.innerHTML = "";
+  for (const e of changelog) {
+    const div = document.createElement("div");
+    div.className = "cl-entry";
+    const head = document.createElement("div");
+    head.className = "cl-head";
+    const title = document.createElement("span");
+    title.textContent = e.head;
+    head.appendChild(title);
+    for (const im of IMAGES)
+      if (e.crc !== null && prepared[im.id] && prepared[im.id].crc === e.crc) {
+        const tag = document.createElement("span");
+        tag.className = "cl-tag";
+        tag.textContent = "this image: " + im.name;
+        head.appendChild(tag);
+      }
+    div.appendChild(head);
+    const ul = document.createElement("ul");
+    for (const it of e.items) { const li = document.createElement("li"); li.textContent = it; ul.appendChild(li); }
+    div.appendChild(ul);
+    box.appendChild(div);
+  }
+  const rpn = prepared[IMAGES[0]?.id];
+  if (rpn && !changelog.some(e => e.crc === rpn.crc)) {
+    const s = document.createElement("p");
+    s.className = "status";
+    s.textContent = `No changelog entry for ${IMAGES[0].name} (CRC ${hex(rpn.crc, 8)}).`;
+    box.prepend(s);
+  }
+}
+
+(CHANGELOG.text !== undefined
+  ? Promise.resolve(CHANGELOG.text)
+  : fetch(CHANGELOG.url, { cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); }))
+  .then(t => { changelog = parseChangelog(t); renderChangelog(); })
+  .catch(e => { changelogError = `Could not load ${CHANGELOG.url}: ${e.message}`; renderChangelog(); });
+
+for (const [i, im] of IMAGES.entries()) {
+  const el = document.createElement("label");
+  el.className = "img";
+  el.innerHTML = `<input type="radio" name="img" value="${im.id}" ${i === 0 ? "checked" : ""}>
+    <div><div class="name"></div><div class="desc"></div><div class="meta"></div></div>`;
+  el.querySelector(".name").textContent = im.name;
+  el.querySelector(".desc").textContent = im.desc;
+  $("images").appendChild(el);
+  const meta = el.querySelector(".meta");
+  if (im.b64) {
+    prepare(im.id, b64ToBytes(im.b64), meta);
+  } else {
+    meta.textContent = "Loading " + im.url + "…";
+    fetch(im.url, { cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error(`${im.url}: HTTP ${r.status}`); return r.arrayBuffer(); })
+      .then(buf => prepare(im.id, new Uint8Array(buf), meta))
+      .catch(e => { meta.textContent = "Could not load: " + e.message; meta.style.color = "var(--bad)"; });
+  }
+}
+selected = IMAGES[0]?.id ?? null;
+
+document.querySelectorAll('input[name="img"]').forEach(r =>
+  r.addEventListener("change", () => { selected = r.value; refresh(); }));
+$("file").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  document.querySelector('input[value="custom"]').checked = true;
+  selected = "custom";
+  $("custom-meta").style.color = "";
+  $("custom-meta").textContent = f.name + " — checking…";
+  await prepare("custom", new Uint8Array(await f.arrayBuffer()), $("custom-meta"));
+  if (prepared.custom) $("custom-meta").textContent = f.name + " · " + $("custom-meta").textContent;
+});
+
+// ---------- device ----------
+let device = null, busy = false;
+const inbox = [];      // received report-5 payloads
+let waiter = null;
+let lastSent = null;
+
+function onInput(e) {
+  if (e.reportId !== REPORT_ID) return;
+  const d = new Uint8Array(e.data.buffer, e.data.byteOffset, e.data.byteLength).slice();
+  // Windows can hand back our own OUTPUT report; it carries no information, drop it.
+  if (lastSent && d.length >= lastSent.length && lastSent.every((b, i) => b === d[i])) return;
+  inbox.push(d);
+  if (waiter) { const w = waiter; waiter = null; w(); }
+}
+
+function nextReply(timeout) {
+  if (inbox.length) return Promise.resolve(inbox.shift());
+  return new Promise(resolve => {
+    const t = setTimeout(() => { waiter = null; resolve(null); }, timeout);
+    waiter = () => { clearTimeout(t); resolve(inbox.shift()); };
+  });
+}
+
+// Report payload (report ID excluded, as WebHID wants it). `body` starts with the LE16 command/index.
+function frame(body) {
+  const n = body.length, p = new Uint8Array(PAYLOAD_LEN);
+  p.set([n + 9, 0x01, n + 7, n + 3, ...MAGIC], 0);
+  p.set(body, 8);
+  return p;
+}
+const replyIndex = d => (d && d.length >= 10) ? d[8] | (d[9] << 8) : null;
+
+async function send(body) {
+  const p = frame(body);
+  lastSent = p;
+  await device.sendReport(REPORT_ID, p);
+}
+
+function hasReport5(dev) {
+  return dev.collections.some(c => (c.outputReports || []).some(r => r.reportId === REPORT_ID));
+}
+
+async function useDevice(dev) {
+  if (!dev.opened) await dev.open();
+  if (!hasReport5(dev)) log("warning: device does not list output report 5; trying anyway");
+  device = dev;
+  device.addEventListener("inputreport", onInput);
+  $("dev").textContent = `Connected: ${dev.productName || "K733"}`;
+  $("dev").className = "status ok";
+  log(`connected: "${dev.productName}" ${hex(dev.vendorId)}:${hex(dev.productId)}`);
+  refresh();
+}
+
+$("connect").addEventListener("click", async () => {
+  try {
+    const devs = await navigator.hid.requestDevice({
+      filters: [{ vendorId: VID, productId: PID, usagePage: 0x0001, usage: 0x0000 }],
+    });
+    if (!devs.length) return;
+    await useDevice(devs.find(hasReport5) || devs[0]);
+  } catch (e) {
+    log("connect failed: " + e.message);
+    $("dev").textContent = "Connect failed — see log"; $("dev").className = "status bad";
+  }
+});
+
+function refresh() {
+  $("flash").disabled = busy || !device || !prepared[selected];
+  $("connect").disabled = busy;
+}
+
+function progress(i, n, text) {
+  $("bar").style.width = (100 * i / n).toFixed(1) + "%";
+  $("prog").textContent = text;
+  $("prog").className = "status";
+}
+
+// ---------- flashing ----------
+async function flash(p) {
+  const { img, size } = p, last = Math.floor(size / 16), nchunk = last + 1;
+  inbox.length = 0;
+
+  // ARM: command, 8 zero bytes, LE32 size (report bytes 19-22; the firmware ignores it and reads the size from chunk 1)
+  const arm = new Uint8Array(14), adv = new DataView(arm.buffer);
+  adv.setUint16(0, CMD_START, true); adv.setUint32(10, size, true);
+  await send(arm);
+  const r = await nextReply(ACK_TIMEOUT), nx = replyIndex(r);
+  log(`arm: next index ${nx} (want 0)`);
+  if (nx !== 0) throw new Error(`arm not acknowledged (got ${nx}) — nothing was written`);
+
+  const t0 = performance.now();
+  const chunk = new Uint8Array(20), cdv = new DataView(chunk.buffer);
+  for (let i = 0; i < nchunk;) {
+    chunk.fill(0xFF, 2, 18);
+    chunk.set(img.subarray(i * 16, Math.min(size, (i + 1) * 16)), 2);
+    cdv.setUint16(0, i, true);
+    cdv.setUint16(18, crc16modbus(chunk.subarray(0, 18)), true);
+    await send(chunk);
+    let rep = replyIndex(await nextReply(ACK_TIMEOUT));
+    if (rep === i) rep = replyIndex(await nextReply(400));     // NAK / late ack: one more look
+    if (rep !== i + 1)
+      throw new Error(`chunk ${i} not acknowledged (device says ${rep}) — aborted before commit, nothing installed`);
+    i++;
+    if (i % 64 === 0 || i === nchunk) {
+      const s = (performance.now() - t0) / 1000;
+      progress(i, nchunk, `${i} / ${nchunk} chunks · ${s.toFixed(0)} s`);
+    }
+  }
+  log(`all ${nchunk} chunks acknowledged in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+  log("image CRC32 verified on device (final chunk acked; each chunk was also read back after programming)");
+
+  // COMMIT — point of no return
+  const commit = new Uint8Array(6), mdv = new DataView(commit.buffer);
+  mdv.setUint16(0, CMD_END, true); mdv.setUint16(2, last, true); mdv.setUint16(4, last ^ 0xFFFF, true);
+  log("committing…");
+  await send(commit);
+}
+
+$("flash").addEventListener("click", async () => {
+  const p = prepared[selected];
+  const label = selected === "custom" ? "the custom image" : IMAGES.find(x => x.id === selected).name;
+  if (!confirm(`Flash ${label} (${p.size} bytes) to the numpad?`)) return;
+  busy = true; refresh();
+  window.onbeforeunload = () => "Flashing in progress";
+  try {
+    log(`flashing ${label}, sha256 ${p.sha}`);
+    progress(0, 1, "Arming…");
+    await flash(p);
+    progress(1, 1, "Committed — numpad is rebooting");
+    $("prog").className = "status ok";
+    log("commit sent; the numpad drops off USB and re-enumerates in about a second");
+  } catch (e) {
+    log("ERROR: " + e.message);
+    $("prog").textContent = e.message; $("prog").className = "status bad";
+    log("replug the numpad to get the calculator back, then try again");
+  } finally {
+    busy = false; window.onbeforeunload = null;
+    try { device?.removeEventListener("inputreport", onInput); await device?.close(); } catch {}
+    device = null;
+    $("dev").textContent = "Disconnected. Reconnect to flash again."; $("dev").className = "status";
+    refresh();
+  }
+});
+
+if ("hid" in navigator) {
+  navigator.hid.addEventListener("connect", e => {
+    if (e.device.vendorId === VID && e.device.productId === PID)
+      log(`device re-enumerated: "${e.device.productName}"`);
+  });
+  navigator.hid.addEventListener("disconnect", e => {
+    if (e.device === device && !busy) {
+      device = null; $("dev").textContent = "Unplugged."; $("dev").className = "status"; refresh();
+    }
+  });
+} else {
+  $("unsupported").classList.add("show");
+  $("connect").disabled = true;
+}
+refresh();
+</script>
+</body>
+</html>

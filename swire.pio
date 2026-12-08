@@ -1,0 +1,61 @@
+; Telink SWire (SWM master) waveform generator + wire sampler for RP2040/RP2350.
+;
+; The STM32 reference implementation fakes this with SPI+DMA: MOSI generates the
+; waveform, MISO samples the line, and a 750R series resistor lets the slave
+; back-drive a push-pull MOSI.  PIO does it properly -- we can tri-state -- so
+; one state machine both drives and samples a true open-drain bus, no resistor
+; hack and no contention.
+;
+; One SWire "unit" = 2 PIO cycles.
+;   TX bit out of the OSR:  1 = drive the wire LOW, 0 = release (pull-up -> high)
+;   RX: one sample of the ACTUAL wire level per unit, autopushed.
+; Because we sample the real line rather than our own intent, a single capture
+; contains both our echoed header and the slave's reply.
+;
+; Shift config (both directions shift_right, threshold 32) gives one symmetric
+; convention: unit k lives at bit k of word k/32, for TX and RX alike.
+
+.program swire
+
+.wrap_target
+    out pindirs, 1      ; 1 -> pindir=out, and the output latch is held at 0
+    in  pins, 1         ; sample what the wire is really doing
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+
+// unit_ns: SWire time unit. 222 ns is what a working session measures
+// (the STM32 port runs its SPI at 4.5 MHz); a cell is 7 units = 1.555 us,
+// so ~643 kbit/s. Telink claim the bus will go to 2 Mbps.
+static inline void swire_pio_init(PIO pio, uint sm, uint offset, uint pin,
+                                  float unit_ns) {
+    pio_sm_config c = swire_program_get_default_config(offset);
+
+    // Park the output latch LOW *before* the pin is ever an output, so that
+    // "pindir = out" always means "drive low" and never "drive high into a
+    // target that is pulling the line down".
+    pio_sm_set_pins_with_mask(pio, sm, 0, 1u << pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, false);   // start released
+    pio_gpio_init(pio, pin);
+    // Deliberately NO gpio_pull_up() here. The internal pull-up is ~50-80k,
+    // which into ~100 pF of pad plus cable is a ~6.5 us rise against a 222 ns
+    // unit -- it cannot make this bus work and would only hide the fact that an
+    // external 1k is mandatory. See the pull-up notes in swire.c.
+
+    sm_config_set_out_pins(&c, pin, 1);
+    sm_config_set_set_pins(&c, pin, 1);
+    sm_config_set_in_pins(&c, pin);
+
+    sm_config_set_out_shift(&c, true, true, 32);   // shift_right, autopull @32
+    sm_config_set_in_shift(&c,  true, true, 32);   // shift_right, autopush @32
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_NONE);  // we need both directions
+
+    // 2 PIO cycles per unit.
+    float sm_hz = 2.0f / (unit_ns * 1e-9f);
+    sm_config_set_clkdiv(&c, (float)clock_get_hz(clk_sys) / sm_hz);
+
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}

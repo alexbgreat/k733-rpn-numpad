@@ -1,0 +1,1946 @@
+{
+ "source": "Census video 2026-11-24, decoded by CRT over mod-3/5/7 frames; frames registered on the keycaps.",
+ "image": "display_allon.jpg",
+ "image_size": [
+  820,
+  215
+ ],
+ "bits": [
+  {
+   "bit": 0,
+   "byte": 0,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Separator 3",
+   "group": "separator",
+   "note": "Unused by stock firmware.",
+   "shapes": [
+    [
+     287,
+     67,
+     9,
+     16
+    ]
+   ]
+  },
+  {
+   "bit": 1,
+   "byte": 0,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Separator 4",
+   "group": "separator",
+   "note": "Unused by stock firmware.",
+   "shapes": [
+    [
+     361,
+     67,
+     10,
+     16
+    ]
+   ]
+  },
+  {
+   "bit": 2,
+   "byte": 0,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Separator 5",
+   "group": "separator",
+   "note": "Unused by stock firmware.",
+   "shapes": [
+    [
+     436,
+     65,
+     10,
+     18
+    ]
+   ]
+  },
+  {
+   "bit": 3,
+   "byte": 0,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Separator 6",
+   "group": "separator",
+   "note": "Unused by stock firmware.",
+   "shapes": [
+    [
+     510,
+     66,
+     11,
+     16
+    ]
+   ]
+  },
+  {
+   "bit": 4,
+   "byte": 0,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Separator 7",
+   "group": "separator",
+   "note": "Unused by stock firmware.",
+   "shapes": [
+    [
+     585,
+     66,
+     10,
+     16
+    ]
+   ]
+  },
+  {
+   "bit": 5,
+   "byte": 0,
+   "b": 5,
+   "mask": "0x20",
+   "name": "PC",
+   "group": "mode",
+   "note": "Set in PC mode (0x9548).",
+   "shapes": [
+    [
+     695,
+     20,
+     14,
+     24
+    ],
+    [
+     712,
+     20,
+     15,
+     24
+    ]
+   ]
+  },
+  {
+   "bit": 6,
+   "byte": 0,
+   "b": 6,
+   "mask": "0x40",
+   "name": "CAL",
+   "group": "mode",
+   "note": "Set in CAL mode (0x9548).",
+   "shapes": [
+    [
+     748,
+     20,
+     14,
+     23
+    ],
+    [
+     765,
+     20,
+     15,
+     24
+    ],
+    [
+     782,
+     20,
+     15,
+     23
+    ]
+   ]
+  },
+  {
+   "bit": 7,
+   "byte": 0,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Battery outline (part)",
+   "group": "battery",
+   "note": "Set on battery update (0x9440). Exact portion unresolved.",
+   "shapes": [
+    [
+     593,
+     13,
+     82,
+     5
+    ],
+    [
+     593,
+     47,
+     82,
+     5
+    ],
+    [
+     593,
+     13,
+     5,
+     39
+    ],
+    [
+     670,
+     13,
+     5,
+     39
+    ],
+    [
+     674,
+     24,
+     5,
+     17
+    ]
+   ]
+  },
+  {
+   "bit": 8,
+   "byte": 1,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Battery bar 1",
+   "group": "battery",
+   "note": "Level bytes 0xF1/F3/F7/FF from 0x9440.",
+   "shapes": [
+    [
+     606,
+     25,
+     8,
+     14
+    ]
+   ]
+  },
+  {
+   "bit": 9,
+   "byte": 1,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Battery bar 2",
+   "group": "battery",
+   "note": "Level bytes 0xF1/F3/F7/FF from 0x9440.",
+   "shapes": [
+    [
+     621,
+     26,
+     8,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 10,
+   "byte": 1,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Battery bar 3",
+   "group": "battery",
+   "note": "Level bytes 0xF1/F3/F7/FF from 0x9440.",
+   "shapes": [
+    [
+     635,
+     26,
+     8,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 11,
+   "byte": 1,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Battery bar 4",
+   "group": "battery",
+   "note": "Level bytes 0xF1/F3/F7/FF from 0x9440.",
+   "shapes": [
+    [
+     649,
+     26,
+     8,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 12,
+   "byte": 1,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Battery outline (part)",
+   "group": "battery",
+   "note": "Always set with the bars. Exact portion unresolved.",
+   "shapes": [
+    [
+     593,
+     13,
+     82,
+     5
+    ],
+    [
+     593,
+     47,
+     82,
+     5
+    ],
+    [
+     593,
+     13,
+     5,
+     39
+    ],
+    [
+     670,
+     13,
+     5,
+     39
+    ],
+    [
+     674,
+     24,
+     5,
+     17
+    ]
+   ]
+  },
+  {
+   "bit": 13,
+   "byte": 1,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Battery outline (part)",
+   "group": "battery",
+   "note": "Always set with the bars. Exact portion unresolved.",
+   "shapes": [
+    [
+     593,
+     13,
+     82,
+     5
+    ],
+    [
+     593,
+     47,
+     82,
+     5
+    ],
+    [
+     593,
+     13,
+     5,
+     39
+    ],
+    [
+     670,
+     13,
+     5,
+     39
+    ],
+    [
+     674,
+     24,
+     5,
+     17
+    ]
+   ]
+  },
+  {
+   "bit": 14,
+   "byte": 1,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Battery outline (part)",
+   "group": "battery",
+   "note": "Always set with the bars. Exact portion unresolved.",
+   "shapes": [
+    [
+     593,
+     13,
+     82,
+     5
+    ],
+    [
+     593,
+     47,
+     82,
+     5
+    ],
+    [
+     593,
+     13,
+     5,
+     39
+    ],
+    [
+     670,
+     13,
+     5,
+     39
+    ],
+    [
+     674,
+     24,
+     5,
+     17
+    ]
+   ]
+  },
+  {
+   "bit": 15,
+   "byte": 1,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Battery outline (part)",
+   "group": "battery",
+   "note": "Always set with the bars. Exact portion unresolved.",
+   "shapes": [
+    [
+     593,
+     13,
+     82,
+     5
+    ],
+    [
+     593,
+     47,
+     82,
+     5
+    ],
+    [
+     593,
+     13,
+     5,
+     39
+    ],
+    [
+     670,
+     13,
+     5,
+     39
+    ],
+    [
+     674,
+     24,
+     5,
+     17
+    ]
+   ]
+  },
+  {
+   "bit": 16,
+   "byte": 2,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 10 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x847034.",
+   "shapes": [
+    [
+     759,
+     74,
+     33,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 17,
+   "byte": 2,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 10 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x847034.",
+   "shapes": [
+    [
+     785,
+     84,
+     15,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 18,
+   "byte": 2,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 10 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x847034.",
+   "shapes": [
+    [
+     782,
+     136,
+     13,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 19,
+   "byte": 2,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 10 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x847034.",
+   "shapes": [
+    [
+     752,
+     173,
+     32,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 20,
+   "byte": 2,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 10 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x847034.",
+   "shapes": [
+    [
+     743,
+     136,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 21,
+   "byte": 2,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 10 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x847034.",
+   "shapes": [
+    [
+     747,
+     84,
+     13,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 22,
+   "byte": 2,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 10 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x847034.",
+   "shapes": [
+    [
+     758,
+     124,
+     26,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 23,
+   "byte": 2,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 10 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x847034.",
+   "shapes": [
+    [
+     799,
+     175,
+     13,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 24,
+   "byte": 3,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 9 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x847035.",
+   "shapes": [
+    [
+     684,
+     74,
+     33,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 25,
+   "byte": 3,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 9 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x847035.",
+   "shapes": [
+    [
+     711,
+     84,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 26,
+   "byte": 3,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 9 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x847035.",
+   "shapes": [
+    [
+     707,
+     136,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 27,
+   "byte": 3,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 9 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x847035.",
+   "shapes": [
+    [
+     677,
+     173,
+     32,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 28,
+   "byte": 3,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 9 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x847035.",
+   "shapes": [
+    [
+     668,
+     136,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 29,
+   "byte": 3,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 9 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x847035.",
+   "shapes": [
+    [
+     672,
+     84,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 30,
+   "byte": 3,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 9 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x847035.",
+   "shapes": [
+    [
+     683,
+     124,
+     26,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 31,
+   "byte": 3,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 9 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x847035.",
+   "shapes": [
+    [
+     724,
+     175,
+     13,
+     15
+    ]
+   ]
+  },
+  {
+   "bit": 32,
+   "byte": 4,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 8 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x847036.",
+   "shapes": [
+    [
+     609,
+     75,
+     33,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 33,
+   "byte": 4,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 8 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x847036.",
+   "shapes": [
+    [
+     636,
+     84,
+     15,
+     41
+    ]
+   ]
+  },
+  {
+   "bit": 34,
+   "byte": 4,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 8 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x847036.",
+   "shapes": [
+    [
+     632,
+     136,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 35,
+   "byte": 4,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 8 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x847036.",
+   "shapes": [
+    [
+     602,
+     174,
+     32,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 36,
+   "byte": 4,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 8 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x847036.",
+   "shapes": [
+    [
+     593,
+     136,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 37,
+   "byte": 4,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 8 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x847036.",
+   "shapes": [
+    [
+     597,
+     85,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 38,
+   "byte": 4,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 8 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x847036.",
+   "shapes": [
+    [
+     608,
+     124,
+     27,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 39,
+   "byte": 4,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 8 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x847036.",
+   "shapes": [
+    [
+     649,
+     175,
+     13,
+     16
+    ]
+   ]
+  },
+  {
+   "bit": 40,
+   "byte": 5,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 7 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x847037.",
+   "shapes": [
+    [
+     535,
+     75,
+     33,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 41,
+   "byte": 5,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 7 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x847037.",
+   "shapes": [
+    [
+     561,
+     85,
+     15,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 42,
+   "byte": 5,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 7 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x847037.",
+   "shapes": [
+    [
+     558,
+     137,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 43,
+   "byte": 5,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 7 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x847037.",
+   "shapes": [
+    [
+     527,
+     174,
+     32,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 44,
+   "byte": 5,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 7 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x847037.",
+   "shapes": [
+    [
+     519,
+     137,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 45,
+   "byte": 5,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 7 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x847037.",
+   "shapes": [
+    [
+     522,
+     85,
+     15,
+     41
+    ]
+   ]
+  },
+  {
+   "bit": 46,
+   "byte": 5,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 7 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x847037.",
+   "shapes": [
+    [
+     534,
+     125,
+     26,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 47,
+   "byte": 5,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 7 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x847037.",
+   "shapes": [
+    [
+     574,
+     176,
+     13,
+     14
+    ]
+   ]
+  },
+  {
+   "bit": 48,
+   "byte": 6,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 6 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x847038.",
+   "shapes": [
+    [
+     460,
+     76,
+     33,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 49,
+   "byte": 6,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 6 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x847038.",
+   "shapes": [
+    [
+     487,
+     85,
+     14,
+     41
+    ]
+   ]
+  },
+  {
+   "bit": 50,
+   "byte": 6,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 6 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x847038.",
+   "shapes": [
+    [
+     483,
+     137,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 51,
+   "byte": 6,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 6 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x847038.",
+   "shapes": [
+    [
+     453,
+     174,
+     32,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 52,
+   "byte": 6,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 6 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x847038.",
+   "shapes": [
+    [
+     444,
+     137,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 53,
+   "byte": 6,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 6 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x847038.",
+   "shapes": [
+    [
+     448,
+     85,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 54,
+   "byte": 6,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 6 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x847038.",
+   "shapes": [
+    [
+     459,
+     125,
+     27,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 55,
+   "byte": 6,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 6 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x847038.",
+   "shapes": [
+    [
+     499,
+     176,
+     14,
+     15
+    ]
+   ]
+  },
+  {
+   "bit": 56,
+   "byte": 7,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 5 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x847039.",
+   "shapes": [
+    [
+     386,
+     76,
+     32,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 57,
+   "byte": 7,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 5 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x847039.",
+   "shapes": [
+    [
+     412,
+     85,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 58,
+   "byte": 7,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 5 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x847039.",
+   "shapes": [
+    [
+     408,
+     137,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 59,
+   "byte": 7,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 5 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x847039.",
+   "shapes": [
+    [
+     378,
+     175,
+     32,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 60,
+   "byte": 7,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 5 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x847039.",
+   "shapes": [
+    [
+     369,
+     137,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 61,
+   "byte": 7,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 5 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x847039.",
+   "shapes": [
+    [
+     374,
+     86,
+     13,
+     39
+    ]
+   ]
+  },
+  {
+   "bit": 62,
+   "byte": 7,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 5 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x847039.",
+   "shapes": [
+    [
+     385,
+     126,
+     26,
+     11
+    ]
+   ]
+  },
+  {
+   "bit": 63,
+   "byte": 7,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 5 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x847039.",
+   "shapes": [
+    [
+     425,
+     176,
+     13,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 64,
+   "byte": 8,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 4 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x84703A.",
+   "shapes": [
+    [
+     311,
+     76,
+     32,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 65,
+   "byte": 8,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 4 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x84703A.",
+   "shapes": [
+    [
+     338,
+     86,
+     13,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 66,
+   "byte": 8,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 4 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x84703A.",
+   "shapes": [
+    [
+     333,
+     138,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 67,
+   "byte": 8,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 4 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x84703A.",
+   "shapes": [
+    [
+     303,
+     175,
+     32,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 68,
+   "byte": 8,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 4 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x84703A.",
+   "shapes": [
+    [
+     294,
+     138,
+     14,
+     39
+    ]
+   ]
+  },
+  {
+   "bit": 69,
+   "byte": 8,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 4 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x84703A.",
+   "shapes": [
+    [
+     299,
+     86,
+     13,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 70,
+   "byte": 8,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 4 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x84703A.",
+   "shapes": [
+    [
+     310,
+     126,
+     26,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 71,
+   "byte": 8,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 4 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x84703A.",
+   "shapes": [
+    [
+     350,
+     176,
+     12,
+     14
+    ]
+   ]
+  },
+  {
+   "bit": 72,
+   "byte": 9,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 3 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x84703B.",
+   "shapes": [
+    [
+     237,
+     76,
+     32,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 73,
+   "byte": 9,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 3 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x84703B.",
+   "shapes": [
+    [
+     263,
+     87,
+     14,
+     39
+    ]
+   ]
+  },
+  {
+   "bit": 74,
+   "byte": 9,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 3 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x84703B.",
+   "shapes": [
+    [
+     258,
+     138,
+     14,
+     39
+    ]
+   ]
+  },
+  {
+   "bit": 75,
+   "byte": 9,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 3 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x84703B.",
+   "shapes": [
+    [
+     228,
+     175,
+     33,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 76,
+   "byte": 9,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 3 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x84703B.",
+   "shapes": [
+    [
+     220,
+     138,
+     13,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 77,
+   "byte": 9,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 3 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x84703B.",
+   "shapes": [
+    [
+     224,
+     86,
+     13,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 78,
+   "byte": 9,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 3 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x84703B.",
+   "shapes": [
+    [
+     235,
+     126,
+     26,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 79,
+   "byte": 9,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 3 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x84703B.",
+   "shapes": [
+    [
+     276,
+     177,
+     11,
+     14
+    ]
+   ]
+  },
+  {
+   "bit": 80,
+   "byte": 10,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 2 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x84703C.",
+   "shapes": [
+    [
+     162,
+     77,
+     32,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 81,
+   "byte": 10,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 2 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x84703C.",
+   "shapes": [
+    [
+     188,
+     87,
+     14,
+     39
+    ]
+   ]
+  },
+  {
+   "bit": 82,
+   "byte": 10,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 2 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x84703C.",
+   "shapes": [
+    [
+     184,
+     138,
+     13,
+     41
+    ]
+   ]
+  },
+  {
+   "bit": 83,
+   "byte": 10,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 2 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x84703C.",
+   "shapes": [
+    [
+     153,
+     176,
+     32,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 84,
+   "byte": 10,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 2 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x84703C.",
+   "shapes": [
+    [
+     145,
+     139,
+     14,
+     39
+    ]
+   ]
+  },
+  {
+   "bit": 85,
+   "byte": 10,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 2 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x84703C.",
+   "shapes": [
+    [
+     149,
+     87,
+     14,
+     39
+    ]
+   ]
+  },
+  {
+   "bit": 86,
+   "byte": 10,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 2 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x84703C.",
+   "shapes": [
+    [
+     160,
+     127,
+     27,
+     11
+    ]
+   ]
+  },
+  {
+   "bit": 87,
+   "byte": 10,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 2 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x84703C.",
+   "shapes": [
+    [
+     200,
+     177,
+     13,
+     14
+    ]
+   ]
+  },
+  {
+   "bit": 88,
+   "byte": 11,
+   "b": 0,
+   "mask": "0x01",
+   "name": "Digit 1 a",
+   "group": "digit",
+   "note": "Segment a (top). Shadow 0x84703D.",
+   "shapes": [
+    [
+     86,
+     77,
+     33,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 89,
+   "byte": 11,
+   "b": 1,
+   "mask": "0x02",
+   "name": "Digit 1 b",
+   "group": "digit",
+   "note": "Segment b (upper right). Shadow 0x84703D.",
+   "shapes": [
+    [
+     113,
+     87,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 90,
+   "byte": 11,
+   "b": 2,
+   "mask": "0x04",
+   "name": "Digit 1 c",
+   "group": "digit",
+   "note": "Segment c (lower right). Shadow 0x84703D.",
+   "shapes": [
+    [
+     109,
+     139,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 91,
+   "byte": 11,
+   "b": 3,
+   "mask": "0x08",
+   "name": "Digit 1 d",
+   "group": "digit",
+   "note": "Segment d (bottom). Shadow 0x84703D.",
+   "shapes": [
+    [
+     78,
+     176,
+     32,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 92,
+   "byte": 11,
+   "b": 4,
+   "mask": "0x10",
+   "name": "Digit 1 e",
+   "group": "digit",
+   "note": "Segment e (lower left). Shadow 0x84703D.",
+   "shapes": [
+    [
+     69,
+     139,
+     15,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 93,
+   "byte": 11,
+   "b": 5,
+   "mask": "0x20",
+   "name": "Digit 1 f",
+   "group": "digit",
+   "note": "Segment f (upper left). Shadow 0x84703D.",
+   "shapes": [
+    [
+     74,
+     87,
+     14,
+     40
+    ]
+   ]
+  },
+  {
+   "bit": 94,
+   "byte": 11,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Digit 1 g",
+   "group": "digit",
+   "note": "Segment g (middle). Shadow 0x84703D.",
+   "shapes": [
+    [
+     85,
+     127,
+     27,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 95,
+   "byte": 11,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Digit 1 dp",
+   "group": "digit",
+   "note": "Segment dp (decimal point). Shadow 0x84703D.",
+   "shapes": [
+    [
+     125,
+     178,
+     13,
+     13
+    ]
+   ]
+  },
+  {
+   "bit": 96,
+   "byte": 12,
+   "b": 0,
+   "mask": "0x01",
+   "name": "BT",
+   "group": "link",
+   "note": "Connection-mode icon via 0x846D3F (0x9548).",
+   "shapes": [
+    [
+     28,
+     23,
+     14,
+     24
+    ],
+    [
+     45,
+     23,
+     14,
+     24
+    ]
+   ]
+  },
+  {
+   "bit": 97,
+   "byte": 12,
+   "b": 1,
+   "mask": "0x02",
+   "name": "G",
+   "group": "annunciator",
+   "note": "Shadow 0x84703E from display_refresh 0x96D0.",
+   "shapes": [
+    [
+     26,
+     78,
+     27,
+     37
+    ]
+   ]
+  },
+  {
+   "bit": 98,
+   "byte": 12,
+   "b": 2,
+   "mask": "0x04",
+   "name": "\u2212 (minus)",
+   "group": "annunciator",
+   "note": "Shadow 0x84703E from display_refresh 0x96D0.",
+   "shapes": [
+    [
+     25,
+     127,
+     29,
+     12
+    ]
+   ]
+  },
+  {
+   "bit": 99,
+   "byte": 12,
+   "b": 3,
+   "mask": "0x08",
+   "name": "E",
+   "group": "annunciator",
+   "note": "Error. Shadow 0x84703E from display_refresh 0x96D0.",
+   "shapes": [
+    [
+     28,
+     151,
+     23,
+     37
+    ]
+   ]
+  },
+  {
+   "bit": 100,
+   "byte": 12,
+   "b": 4,
+   "mask": "0x10",
+   "name": "USB",
+   "group": "link",
+   "note": "Connection-mode icon via 0x846D3F (0x9548).",
+   "shapes": [
+    [
+     82,
+     23,
+     14,
+     23
+    ],
+    [
+     99,
+     23,
+     14,
+     23
+    ],
+    [
+     117,
+     23,
+     14,
+     23
+    ]
+   ]
+  },
+  {
+   "bit": 101,
+   "byte": 12,
+   "b": 5,
+   "mask": "0x20",
+   "name": "2.4G",
+   "group": "link",
+   "note": "Connection-mode icon via 0x846D3F (0x9548).",
+   "shapes": [
+    [
+     152,
+     22,
+     13,
+     23
+    ],
+    [
+     174,
+     22,
+     17,
+     24
+    ],
+    [
+     195,
+     22,
+     14,
+     23
+    ]
+   ]
+  },
+  {
+   "bit": 102,
+   "byte": 12,
+   "b": 6,
+   "mask": "0x40",
+   "name": "Separator 1",
+   "group": "separator",
+   "note": "Unused by stock firmware.",
+   "shapes": [
+    [
+     137,
+     66,
+     10,
+     18
+    ]
+   ]
+  },
+  {
+   "bit": 103,
+   "byte": 12,
+   "b": 7,
+   "mask": "0x80",
+   "name": "Separator 2",
+   "group": "separator",
+   "note": "Unused by stock firmware.",
+   "shapes": [
+    [
+     211,
+     67,
+     10,
+     17
+    ]
+   ]
+  }
+ ]
+}

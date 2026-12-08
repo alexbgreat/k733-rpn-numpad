@@ -1,0 +1,361 @@
+﻿0000d700  1b 48       ldrb     r3, [r3]                 
+0000d702  1a f7       lsls     r2, r3, #0x1c            
+0000d704  19 c5       bpl      #0xd73a                  
+0000d706  19 0b       ldr      r3, [pc, #0x64]          ; [0d76c] = 0x00845dbc SRAM
+0000d708  1b 48       ldrb     r3, [r3]                 
+0000d70a  63 ab       cmp      r3, #0x63                
+0000d70c  15 c8       bhi      #0xd73a                  
+0000d70e  00 a2       movs     r2, #0                   
+0000d710  17 0b       ldr      r3, [pc, #0x5c]          ; [0d770] = 0x00845de4 SRAM
+0000d712  1a 40       strb     r2, [r3]                 
+0000d714  17 0b       ldr      r3, [pc, #0x5c]          ; [0d774] = 0x00845de5 SRAM
+0000d716  1a 48       ldrb     r2, [r3]                 
+0000d718  31 aa       cmp      r2, #0x31                
+0000d71a  19 c8       bhi      #0xd750                  
+0000d71c  01 b2       adds     r2, #1                   
+0000d71e  1a 40       strb     r2, [r3]                 
+0000d720  70 07       bx       lr                       
+0000d722  0f 0a       ldr      r2, [pc, #0x3c]          ; [0d760] = 0x008467ac SRAM
+0000d724  13 40       strb     r3, [r2]                 
+0000d726  14 0a       ldr      r2, [pc, #0x50]          ; [0d778] = 0x008467b4 SRAM
+0000d728  13 40       strb     r3, [r2]                 
+0000d72a  32 a2       movs     r2, #0x32                
+0000d72c  11 09       ldr      r1, [pc, #0x44]          ; [0d774] = 0x00845de5 SRAM
+0000d72e  0a 40       strb     r2, [r1]                 
+0000d730  0f 09       ldr      r1, [pc, #0x3c]          ; [0d770] = 0x00845de4 SRAM
+0000d732  0a 40       strb     r2, [r1]                 
+0000d734  0b 0a       ldr      r2, [pc, #0x2c]          ; [0d764] = 0x0084633e SRAM
+0000d736  13 40       strb     r3, [r2]                 
+0000d738  f2 87       b        #0xd720                  
+0000d73a  00 a2       movs     r2, #0                   
+0000d73c  0d 0b       ldr      r3, [pc, #0x34]          ; [0d774] = 0x00845de5 SRAM
+0000d73e  1a 40       strb     r2, [r3]                 
+0000d740  0b 0b       ldr      r3, [pc, #0x2c]          ; [0d770] = 0x00845de4 SRAM
+0000d742  1a 48       ldrb     r2, [r3]                 
+0000d744  31 aa       cmp      r2, #0x31                
+0000d746  e9 c9       bls      #0xd71c                  
+0000d748  02 a2       movs     r2, #2                   
+0000d74a  0b 0b       ldr      r3, [pc, #0x2c]          ; [0d778] = 0x008467b4 SRAM
+0000d74c  1a 40       strb     r2, [r3]                 
+0000d74e  e7 87       b        #0xd720                  
+0000d750  01 a2       movs     r2, #1                   
+0000d752  09 0b       ldr      r3, [pc, #0x24]          ; [0d778] = 0x008467b4 SRAM
+0000d754  1a 40       strb     r2, [r3]                 
+0000d756  e3 87       b        #0xd720                  
+0000d758  0e 6d       pop      {r1, r2, r3, pc}         
+0000d75a  84 00       lsls     r4, r0                   
+0000d75c  80 05       cmp      r8, r0                   
+0000d75e  80 00       lsls     r0, r0                   
+0000d760  67ac        .hword 0x67ac        ; undefined
+0000d762  84 00       lsls     r4, r0                   
+0000d764  3e 63       cbz      r6, #0xd7b6              
+0000d766  84 00       lsls     r4, r0                   
+0000d768  88 05       cmp      r8, r1                   
+0000d76a  80 00       lsls     r0, r0                   
+0000d76c  bc 5d       ldr      r4, [r7, #0x58]          
+0000d76e  84 00       lsls     r4, r0                   
+0000d770  e4 5d       ldr      r4, [r4, #0x5c]          
+0000d772  84 00       lsls     r4, r0                   
+0000d774  e5 5d       ldr      r5, [r4, #0x5c]          
+0000d776  84 00       lsls     r4, r0                   
+0000d778  67b4        .hword 0x67b4        ; undefined
+0000d77a  84 00       lsls     r4, r0                   
+0000d77c  00 65       push     {lr}                     
+0000d77e  ff 97 c9 9e bl       #0xd514                  
+0000d782  00 6d       pop      {pc}                     
+0000d784  00 65       push     {lr}                     
+0000d786  ff 97 a5 9f bl       #0xd6d4                  
+0000d78a  09 0b       ldr      r3, [pc, #0x24]          ; [0d7b0] = 0x00844ae8 SRAM
+0000d78c  1b 48       ldrb     r3, [r3]                 
+0000d78e  00 ab       cmp      r3, #0                   
+0000d790  07 c0       beq      #0xd7a2                  
+0000d792  08 0a       ldr      r2, [pc, #0x20]          ; [0d7b4] = 0x00800740 REG
+0000d794  10 58       ldr      r0, [r2]                 
+0000d796  08 0b       ldr      r3, [pc, #0x20]          ; [0d7b8] = 0x00846340 SRAM
+0000d798  19 58       ldr      r1, [r3]                 
+0000d79a  40 ea       subs     r0, r0, r1               
+0000d79c  07 09       ldr      r1, [pc, #0x1c]          ; [0d7bc] = 0x03d09000 
+0000d79e  88 02       cmp      r0, r1                   
+0000d7a0  00 c8       bhi      #0xd7a4                  
+0000d7a2  00 6d       pop      {pc}                     
+0000d7a4  12 58       ldr      r2, [r2]                 
+0000d7a6  1a 50       str      r2, [r3]                 
+0000d7a8  ff 97 b4 9e bl       #0xd514                  
+0000d7ac  f9 87       b        #0xd7a2                  
+0000d7ae  c0 46       strb     r0, [r0, #0x1b]          
+0000d7b0  e8 4a       ldrb     r0, [r5, #0xb]           
+0000d7b2  84 00       lsls     r4, r0                   
+0000d7b4  40 07       bx       r8                       
+0000d7b6  80 00       lsls     r0, r0                   
+0000d7b8  40 63       cbz      r0, #0xd80c              
+0000d7ba  84 00       lsls     r4, r0                   
+0000d7bc  00 90 d0 03 and      r3, r0, #0x68000000      
+0000d7c0  00 65       push     {lr}                     
+0000d7c2  fb 97 af 9c bl       #0x9124                  
+0000d7c6  00 6d       pop      {pc}                     
+0000d7c8  00 65       push     {lr}                     
+0000d7ca  09 0b       ldr      r3, [pc, #0x24]          ; [0d7f0] = 0x00846cb0 SRAM
+0000d7cc  1b 48       ldrb     r3, [r3]                 
+0000d7ce  07 ab       cmp      r3, #7                   
+0000d7d0  0d c9       bls      #0xd7ee                  
+0000d7d2  08 0b       ldr      r3, [pc, #0x20]          ; [0d7f4] = 0x00846d08 SRAM
+0000d7d4  d9 48       ldrb     r1, [r3, #3]             
+0000d7d6  40 a2       movs     r2, #0x40                
+0000d7d8  0a 03       orrs     r2, r1                   
+0000d7da  da 40       strb     r2, [r3, #3]             
+0000d7dc  fb 97 ee 9c bl       #0x91bc                  
+0000d7e0  fb 97 9e 9c bl       #0x9120                  
+0000d7e4  01 a2       movs     r2, #1                   
+0000d7e6  04 0b       ldr      r3, [pc, #0x10]          ; [0d7f8] = 0x00846caf SRAM
+0000d7e8  1a 40       strb     r2, [r3]                 
+0000d7ea  fb 97 71 9f bl       #0x96d0                  
+0000d7ee  00 6d       pop      {pc}                     
+0000d7f0  b0 6c       pop      {r4, r5, r7}             
+0000d7f2  84 00       lsls     r4, r0                   
+0000d7f4  08 6d       pop      {r3, pc}                 
+0000d7f6  84 00       lsls     r4, r0                   
+0000d7f8  af 6c       pop      {r0, r1, r2, r3, r5, r7} 
+0000d7fa  84 00       lsls     r4, r0                   
+0000d7fc  f0 65       push     {r4, r5, r6, r7, lr}     
+0000d7fe  47 06       mov      r7, r8                   
+0000d800  80 64       push     {r7}                     
+0000d802  3f 0d       ldr      r5, [pc, #0xfc]          ; [0d900] = 0x00846c55 SRAM
+0000d804  28 48       ldrb     r0, [r5]                 
+0000d806  f0 a8       cmp      r0, #0xf0                
+0000d808  34 c0       beq      #0xd874                  
+0000d80a  f0 a8       cmp      r0, #0xf0                
+0000d80c  15 c9       bls      #0xd83a                  
+0000d80e  f3 a8       cmp      r0, #0xf3                
+0000d810  26 c0       beq      #0xd860                  
+0000d812  f3 a8       cmp      r0, #0xf3                
+0000d814  21 c9       bls      #0xd85a                  
+0000d816  f7 a8       cmp      r0, #0xf7                
+0000d818  15 c8       bhi      #0xd846                  
+0000d81a  3a 0b       ldr      r3, [pc, #0xe8]          ; [0d904] = 0x00846c54 SRAM
+0000d81c  1b 48       ldrb     r3, [r3]                 
+0000d81e  00 ab       cmp      r3, #0                   
+0000d820  1e c1       bne      #0xd860                  
+0000d822  39 0c       ldr      r4, [pc, #0xe4]          ; [0d908] = 0x00846348 SRAM
+0000d824  39 08       ldr      r0, [pc, #0xe4]          ; [0d90c] = 0x00846358 SRAM
+0000d826  21 ec       adds     r1, r4, #0               
+0000d828  0f a2       movs     r2, #0xf                 
+0000d82a  00 90 e5 9f bl       #0xe7f8                  
+0000d82e  01 a2       movs     r2, #1                   
+0000d830  37 0b       ldr      r3, [pc, #0xdc]          ; [0d910] = 0x00846caf SRAM
+0000d832  1a 40       strb     r2, [r3]                 
+0000d834  04 6c       pop      {r2}                     
+0000d836  90 06       mov      r8, r2                   
+0000d838  f0 6d       pop      {r4, r5, r6, r7, pc}     
+0000d83a  57 a8       cmp      r0, #0x57                
+0000d83c  0a c8       bhi      #0xd854                  
+0000d83e  54 a8       cmp      r0, #0x54                
+0000d840  2d c2       bhs      #0xd89e                  
+0000d842  2a a8       cmp      r0, #0x2a                
+0000d844  23 c0       beq      #0xd88e                  
+0000d846  00 90 f5 9d bl       #0xe434                  
+0000d84a  32 0b       ldr      r3, [pc, #0xc8]          ; [0d914] = 0x00846c56 SRAM
+0000d84c  1b 48       ldrb     r3, [r3]                 
+0000d84e  5a f6       lsls     r2, r3, #0x19            
+0000d850  e7 c5       bpl      #0xd822                  
+0000d852  ef 87       b        #0xd834                  
+0000d854  58 a8       cmp      r0, #0x58                
+0000d856  f6 c1       bne      #0xd846                  
+0000d858  e3 87       b        #0xd822                  
+0000d85a  f1 a8       cmp      r0, #0xf1                
+0000d85c  f3 c1       bne      #0xd846                  
+0000d85e  e0 87       b        #0xd822                  
+0000d860  00 90 dc 9e bl       #0xe61c                  
+0000d864  00 a2       movs     r2, #0                   
+0000d866  2c 0b       ldr      r3, [pc, #0xb0]          ; [0d918] = 0x00846c40 SRAM
+0000d868  1a 40       strb     r2, [r3]                 
+0000d86a  05 a2       movs     r2, #5                   
+0000d86c  2b 0b       ldr      r3, [pc, #0xac]          ; [0d91c] = 0x00846c28 SRAM
+0000d86e  1a 40       strb     r2, [r3]                 
+0000d870  25 0c       ldr      r4, [pc, #0x94]          ; [0d908] = 0x00846348 SRAM
+0000d872  d7 87       b        #0xd824                  
+0000d874  24 0c       ldr      r4, [pc, #0x90]          ; [0d908] = 0x00846348 SRAM
+0000d876  20 ec       adds     r0, r4, #0               
+0000d878  00 90 e0 9f bl       #0xe83c                  
+0000d87c  28 0b       ldr      r3, [pc, #0xa0]          ; [0d920] = 0x00846c20 SRAM
+0000d87e  18 50       str      r0, [r3]                 
+0000d880  59 50       str      r1, [r3, #4]             
+0000d882  00 90 cb 9e bl       #0xe61c                  
+0000d886  03 a2       movs     r2, #3                   
+0000d888  24 0b       ldr      r3, [pc, #0x90]          ; [0d91c] = 0x00846c28 SRAM
+0000d88a  1a 40       strb     r2, [r3]                 
+0000d88c  ca 87       b        #0xd824                  
+0000d88e  22 0b       ldr      r3, [pc, #0x88]          ; [0d918] = 0x00846c40 SRAM
+0000d890  1b 48       ldrb     r3, [r3]                 
+0000d892  05 ab       cmp      r3, #5                   
+0000d894  c5 c0       beq      #0xd822                  
+0000d896  00 90 69 9e bl       #0xe56c                  
+0000d89a  1b 0c       ldr      r4, [pc, #0x6c]          ; [0d908] = 0x00846348 SRAM
+0000d89c  c2 87       b        #0xd824                  
+0000d89e  21 0f       ldr      r7, [pc, #0x84]          ; [0d924] = 0x00846369 SRAM
+0000d8a0  00 a3       movs     r3, #0                   
+0000d8a2  3b 40       strb     r3, [r7]                 
+0000d8a4  20 0e       ldr      r6, [pc, #0x80]          ; [0d928] = 0x00846c2c SRAM
+0000d8a6  33 48       ldrb     r3, [r6]                 
+0000d8a8  00 ab       cmp      r3, #0                   
+0000d8aa  01 c1       bne      #0xd8b0                  
+0000d8ac  56 a8       cmp      r0, #0x56                
+0000d8ae  10 c0       beq      #0xd8d2                  
+0000d8b0  15 0c       ldr      r4, [pc, #0x54]          ; [0d908] = 0x00846348 SRAM
+0000d8b2  30 40       strb     r0, [r6]                 
+0000d8b4  20 ec       adds     r0, r4, #0               
+0000d8b6  00 90 c1 9f bl       #0xe83c                  
+0000d8ba  19 0b       ldr      r3, [pc, #0x64]          ; [0d920] = 0x00846c20 SRAM
+0000d8bc  18 50       str      r0, [r3]                 
+0000d8be  59 50       str      r1, [r3, #4]             
+0000d8c0  02 a2       movs     r2, #2                   
+0000d8c2  16 0b       ldr      r3, [pc, #0x58]          ; [0d91c] = 0x00846c28 SRAM
+0000d8c4  1a 40       strb     r2, [r3]                 
+0000d8c6  3b 48       ldrb     r3, [r7]                 
+0000d8c8  00 ab       cmp      r3, #0                   
+0000d8ca  ab c0       beq      #0xd824                  
+0000d8cc  57 a3       movs     r3, #0x57                
+0000d8ce  33 40       strb     r3, [r6]                 
+0000d8d0  a8 87       b        #0xd824                  
+0000d8d2  16 0b       ldr      r3, [pc, #0x58]          ; [0d92c] = 0x00846c29 SRAM
+0000d8d4  1a 48       ldrb     r2, [r3]                 
+0000d8d6  90 06       mov      r8, r2                   
+0000d8d8  01 a2       movs     r2, #1                   
+0000d8da  90 05       cmp      r8, r2                   
+0000d8dc  e8 c1       bne      #0xd8b0                  
+0000d8de  0a 0c       ldr      r4, [pc, #0x28]          ; [0d908] = 0x00846348 SRAM
+0000d8e0  22 48       ldrb     r2, [r4]                 
+0000d8e2  30 aa       cmp      r2, #0x30                
+0000d8e4  e5 c1       bne      #0xd8b2                  
+0000d8e6  2d a2       movs     r2, #0x2d                
+0000d8e8  22 40       strb     r2, [r4]                 
+0000d8ea  42 06       mov      r2, r8                   
+0000d8ec  1a 40       strb     r2, [r3]                 
+0000d8ee  10 0b       ldr      r3, [pc, #0x40]          ; [0d930] = 0x00846c2b SRAM
+0000d8f0  1a 40       strb     r2, [r3]                 
+0000d8f2  10 08       ldr      r0, [pc, #0x40]          ; [0d934] = 0x0001da54 FLASH
+0000d8f4  06 90 24 9e bl       #0x14540                 
+0000d8f8  43 06       mov      r3, r8                   
+0000d8fa  3b 40       strb     r3, [r7]                 
+0000d8fc  28 48       ldrb     r0, [r5]                 
+0000d8fe  d8 87       b        #0xd8b2                  
+0000d900  55 6c       pop      {r0, r2, r4, r6}         
+0000d902  84 00       lsls     r4, r0                   
+0000d904  54 6c       pop      {r2, r4, r6}             
+0000d906  84 00       lsls     r4, r0                   
+0000d908  48 63       cbz      r0, #0xd95e              
+0000d90a  84 00       lsls     r4, r0                   
+0000d90c  58 63       cbz      r0, #0xd966              
+0000d90e  84 00       lsls     r4, r0                   
+0000d910  af 6c       pop      {r0, r1, r2, r3, r5, r7} 
+0000d912  84 00       lsls     r4, r0                   
+0000d914  56 6c       pop      {r1, r2, r4, r6}         
+0000d916  84 00       lsls     r4, r0                   
+0000d918  40 6c       pop      {r6}                     
+0000d91a  84 00       lsls     r4, r0                   
+0000d91c  28 6c       pop      {r3, r5}                 
+0000d91e  84 00       lsls     r4, r0                   
+0000d920  20 6c       pop      {r5}                     
+0000d922  84 00       lsls     r4, r0                   
+0000d924  69 63       cbz      r1, #0xd982              
+0000d926  84 00       lsls     r4, r0                   
+0000d928  2c 6c       pop      {r2, r3, r5}             
+0000d92a  84 00       lsls     r4, r0                   
+0000d92c  29 6c       pop      {r0, r3, r5}             
+0000d92e  84 00       lsls     r4, r0                   
+0000d930  2b 6c       pop      {r0, r1, r3, r5}         
+0000d932  84 00       lsls     r4, r0                   
+0000d934  54 da       ldm      r2, {r2, r4, r6}         
+0000d936  01 00       ands     r1, r0                   
+0000d938  70 65       push     {r4, r5, r6, lr}         
+0000d93a  2d 0b       ldr      r3, [pc, #0xb4]          ; [0d9f0] = 0x00846c55 SRAM
+0000d93c  18 48       ldrb     r0, [r3]                 
+0000d93e  f0 a8       cmp      r0, #0xf0                
+0000d940  45 c0       beq      #0xd9ce                  
+0000d942  f0 a8       cmp      r0, #0xf0                
+0000d944  0c c9       bls      #0xd960                  
+0000d946  f3 a8       cmp      r0, #0xf3                
+0000d948  31 c0       beq      #0xd9ae                  
+0000d94a  f3 a8       cmp      r0, #0xf3                
+0000d94c  2c c9       bls      #0xd9a8                  
+0000d94e  f7 a8       cmp      r0, #0xf7                
+0000d950  25 c8       bhi      #0xd99e                  
+0000d952  28 0b       ldr      r3, [pc, #0xa0]          ; [0d9f4] = 0x00846c54 SRAM
+0000d954  1b 48       ldrb     r3, [r3]                 
+0000d956  00 ab       cmp      r3, #0                   
+0000d958  29 c1       bne      #0xd9ae                  
+0000d95a  27 0d       ldr      r5, [pc, #0x9c]          ; [0d9f8] = 0x00846348 SRAM
+0000d95c  27 0e       ldr      r6, [pc, #0x9c]          ; [0d9fc] = 0x00846c40 SRAM
+0000d95e  10 80       b        #0xd982                  
+0000d960  57 a8       cmp      r0, #0x57                
+0000d962  18 c9       bls      #0xd996                  
+0000d964  58 a8       cmp      r0, #0x58                
+0000d966  1a c1       bne      #0xd99e                  
+0000d968  23 0d       ldr      r5, [pc, #0x8c]          ; [0d9f8] = 0x00846348 SRAM
+0000d96a  28 ec       adds     r0, r5, #0               
+0000d96c  00 90 66 9f bl       #0xe83c                  
+0000d970  23 0b       ldr      r3, [pc, #0x8c]          ; [0da00] = 0x00846c44 SRAM
+0000d972  18 50       str      r0, [r3]                 
+0000d974  59 50       str      r1, [r3, #4]             
+0000d976  00 90 51 9e bl       #0xe61c                  
+0000d97a  03 a2       movs     r2, #3                   
+0000d97c  21 0b       ldr      r3, [pc, #0x84]          ; [0da04] = 0x00846c28 SRAM
+0000d97e  1a 40       strb     r2, [r3]                 
+0000d980  1e 0e       ldr      r6, [pc, #0x78]          ; [0d9fc] = 0x00846c40 SRAM
+0000d982  01 a4       movs     r4, #1                   
+0000d984  34 40       strb     r4, [r6]                 
+0000d986  20 08       ldr      r0, [pc, #0x80]          ; [0da08] = 0x00846358 SRAM
+0000d988  29 ec       adds     r1, r5, #0               
+0000d98a  0f a2       movs     r2, #0xf                 
+0000d98c  00 90 34 9f bl       #0xe7f8                  
+0000d990  1e 0b       ldr      r3, [pc, #0x78]          ; [0da0c] = 0x00846caf SRAM
+0000d992  1c 40       strb     r4, [r3]                 
+0000d994  07 80       b        #0xd9a6                  
+0000d996  54 a8       cmp      r0, #0x54                
+0000d998  e6 c2       bhs      #0xd968                  
+0000d99a  2a a8       cmp      r0, #0x2a                
+0000d99c  0f c0       beq      #0xd9be                  
+0000d99e  1c 0b       ldr      r3, [pc, #0x70]          ; [0da10] = 0x00846c56 SRAM
+0000d9a0  1b 48       ldrb     r3, [r3]                 
+0000d9a2  5a f6       lsls     r2, r3, #0x19            
+0000d9a4  20 c5       bpl      #0xd9e8                  
+0000d9a6  70 6d       pop      {r4, r5, r6, pc}         
+0000d9a8  f1 a8       cmp      r0, #0xf1                
+0000d9aa  f8 c1       bne      #0xd99e                  
+0000d9ac  dc 87       b        #0xd968                  
+0000d9ae  00 90 35 9e bl       #0xe61c                  
+0000d9b2  05 a2       movs     r2, #5                   
+0000d9b4  13 0b       ldr      r3, [pc, #0x4c]          ; [0da04] = 0x00846c28 SRAM
+0000d9b6  1a 40       strb     r2, [r3]                 
+0000d9b8  0f 0d       ldr      r5, [pc, #0x3c]          ; [0d9f8] = 0x00846348 SRAM
+0000d9ba  10 0e       ldr      r6, [pc, #0x40]          ; [0d9fc] = 0x00846c40 SRAM
+0000d9bc  e1 87       b        #0xd982                  
+0000d9be  0f 0e       ldr      r6, [pc, #0x3c]          ; [0d9fc] = 0x00846c40 SRAM
+0000d9c0  33 48       ldrb     r3, [r6]                 
+0000d9c2  05 ab       cmp      r3, #5                   
+0000d9c4  01 c0       beq      #0xd9ca                  
+0000d9c6  00 90 d1 9d bl       #0xe56c                  
+0000d9ca  0b 0d       ldr      r5, [pc, #0x2c]          ; [0d9f8] = 0x00846348 SRAM
+0000d9cc  d9 87       b        #0xd982                  
+0000d9ce  0a 0d       ldr      r5, [pc, #0x28]          ; [0d9f8] = 0x00846348 SRAM
+0000d9d0  28 ec       adds     r0, r5, #0               
+0000d9d2  00 90 33 9f bl       #0xe83c                  
+0000d9d6  03 ec       adds     r3, r0, #0               
+0000d9d8  0c ec       adds     r4, r1, #0               
+0000d9da  09 0a       ldr      r2, [pc, #0x24]          ; [0da00] = 0x00846c44 SRAM
+0000d9dc  13 50       str      r3, [r2]                 
+0000d9de  54 50       str      r4, [r2, #4]             
+0000d9e0  0c 0a       ldr      r2, [pc, #0x30]          ; [0da14] = 0x00846c20 SRAM
+0000d9e2  13 50       str      r3, [r2]                 
+0000d9e4  54 50       str      r4, [r2, #4]             
+0000d9e6  c6 87       b        #0xd976                  
+0000d9e8  00 90 24 9d bl       #0xe434                  
+0000d9ec  b5 87       b        #0xd95a                  
+0000d9ee  c0 46       strb     r0, [r0, #0x1b]          
+0000d9f0  55 6c       pop      {r0, r2, r4, r6}         
+0000d9f2  84 00       lsls     r4, r0                   
+0000d9f4  54 6c       pop      {r2, r4, r6}             
+0000d9f6  84 00       lsls     r4, r0                   
+0000d9f8  48 63       cbz      r0, #0xda4e              
+0000d9fa  84 00       lsls     r4, r0                   
+0000d9fc  40 6c       pop      {r6}                     
+0000d9fe  84 00       lsls     r4, r0                   

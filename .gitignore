@@ -1,0 +1,33 @@
+# PlatformIO / build output
+.pio/
+patches/build/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs and scratch captures
+*.log
+dump*.bin
+
+# Firmware images. Never commit these: they are the vendor's copyrighted code,
+# and a full flash dump also holds the device's MAC address and BLE pairing keys
+# (0x74000 / 0x76000 / 0x7A000). Every patched image is built from a dump.
+*.bin
+*.hex
+*.elf
+
+# Self-contained flasher page: make_flasher.py embeds firmware images in it as base64.
+flasher/k733-flasher.html
+flasher/dist/
+
+# Full disassembly of the vendor firmware. Regenerate it with analysis/tc32ann.py.
+analysis/disasm_full.txt
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
