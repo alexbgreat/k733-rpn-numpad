@@ -12,6 +12,77 @@ Host-side Python scripts for the K733. Two groups:
 protocol in the browser. The other OTA scripts are the experiments that worked the protocol
 out. They're kept so the findings in [HANDOFF.md §2](../HANDOFF.md) can be reproduced.
 
+## What worked in the end
+
+### Getting the firmware out
+
+One SWire dump, taken once, with `capture.py` and the Pico 2 W probe. What made it reliable:
+
+- **A 3-byte SWire address.** The TLSR8270 uses 3 bytes; only the older 826x uses 2.
+  With the wrong width the chip says nothing at all.
+- **A byte spacing that suits the chip's clock.** The probe measures the chip's bit period and
+  carries the spacing that got an answer into the dump. Spacings of 12 and 14 cells both gave
+  identical dumps.
+- **Every 128-byte chunk read twice**, and accepted only when both reads match.
+- **A solid ground and firm connector pressure.** Most of the early corruption was electrical.
+- **Checking the result properly:** the blank region must be all `0xFF`, a duplicated data block
+  must match itself, and repeat dumps must agree. `capture5.py` showed six dumps agreeing on all
+  524,288 bytes.
+
+### Getting firmware back in
+
+Only one sequence is needed. `ota_reflash.py` and the web flasher both do exactly this:
+
+1. Open the HID collection with **usage page `0x0001`, usage `0x00`, on interface 1** (`Col05` on
+   Windows). The keyboard collections belong to the OS.
+2. Send **arm** (`0xFF01`). The device replies with next index `0`. This is the first real reply
+   you'll ever see from it.
+3. Send chunks `0 … size/16` in order. Each is `[index][16 bytes][CRC16-MODBUS]`. Wait for each
+   reply; the next index should be the one after.
+   The device takes the image size from **chunk 1** (the `firmware_size` field at offset `0x18`).
+4. When the last chunk is acknowledged, the device has already checked the CRC-32 of the whole image.
+   Send **commit** (`0xFF02`, `[last][last XOR 0xFFFF]`). The device switches to the new slot and
+   reboots.
+
+The image needs a valid **JAMCRC** trailer, stored in its last 4 bytes: CRC-32 with no final
+inversion, `~zlib.crc32(img[:size-4])`. `patches/build.py` writes it.
+
+### What didn't work, or wasn't needed
+
+| Assumption | What actually happened |
+|---|---|
+| `0xFF00` returns a firmware version, as in other Telink OTA tools | The stock firmware accepts it but never replies. `ota_probe.py`, `ota_version.py` and `ota_reply.py` all came back empty. |
+| A reply right after a write means the device answered | It was **Windows echoing the output report back**. `ota_control.py` proved this: invalid frames "replied" exactly the same way. |
+| Feature or input reports carry status | `ota_reply.py` swept report IDs 1–8 both ways and found nothing. |
+| Arm is read-only, so safe to poke | Arm enters update mode and **freezes the calculator** until a replug. Harmless, but not a no-op. |
+| The image size goes in the arm frame (bytes 19–22) | The firmware ignores it. The scripts still send it, but chunk 1 is what counts. |
+| Other Telink opcodes (`0xFF03` confirm, `0xFF05` unlock) are part of the flow | Never needed. Arm, chunks and commit are the whole protocol here. Unknown opcodes just reboot the device. |
+| The static analysis ([analysis/OTA.md](../analysis/OTA.md)) had it right | It got the command table right, but couldn't confirm the magic bytes, the reply format or the CRC type. The hardware tests settled all three. See "Corrections" in HANDOFF.md. |
+| Finding known strings in a dump means it's good | Early dumps had intact USB IDs and font tables while about 30% of the data was corrupt. |
+
+The key break was `ota_control2.py`, the reboot test. Sending frames one at a time and watching which one
+made the numpad drop off USB showed the firmware *was* parsing them: the correct magic and an
+unknown opcode reboots it, and wrong magic is ignored. With that established, `ota_arm.py` found the
+real reply channel, and `ota_noop_write.py` ran the whole write pipeline with data that can't
+change any bits.
+
+### How it was proven, step by step
+
+Each step was tried on hardware before the next. Every step's image is built by
+`patches/build.py` (except step 1) and flashed with `ota_reflash.py`.
+
+1. **Reflash the identical stock image.** Programming flash can only clear bits, so writing
+   identical bytes changes nothing physically, even over the running copy. That made the first full
+   round trip, commit included, a safe test. The numpad came back normally.
+2. **Change only the USB product string** to "RPN Numpad". The device accepted a *modified* image,
+   which confirmed the JAMCRC trailer, and enumerated under the new name.
+3. **Run injected code:** a display test patch (which produced the segment map), then SRAM and
+   stack surveys. An early SRAM test crashed and revealed the instruction cache at `0x845500`. The
+   RPN stack went elsewhere.
+4. **A minimal knob menu, then RPN mode.** RPN mode is what the numpad runs today.
+
+An aborted upload is never committed, so recovering from one is just a replug.
+
 ## Setup
 
 ```powershell
