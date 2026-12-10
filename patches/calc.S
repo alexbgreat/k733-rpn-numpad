@@ -15,6 +15,10 @@
         .type   fw_calc_apply, %function
         .thumb_set fw_calc_apply, 0x0000E234
 
+        .global fw_calc_on_key
+        .type   fw_calc_on_key, %function
+        .thumb_set fw_calc_on_key, 0x0000F658
+
         .global fw_calc_pop
         .type   fw_calc_pop, %function
         .thumb_set fw_calc_pop, 0x0000E5E8

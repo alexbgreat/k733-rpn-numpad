@@ -69,6 +69,9 @@ RPN_HOOKS = [
     (0x197C, bytes.fromhex("0c90ce9b"), "rpn_calc_task"),
     (0x1982, bytes.fromhex("0c90cb9b"), "rpn_calc_task"),
     (0x96E6, bytes.fromhex("ff97cb9f"), "rpn_refresh_pre"),
+    # The "00" key's two `bl 0xF658` (calc_on_key(0x62)) -> swap X/Y in RPN mode.
+    (0x10404, bytes.fromhex("ff972899"), "rpn_key00_first"),
+    (0x1040A, bytes.fromhex("ff972599"), "rpn_key00_second"),
 ]
 
 

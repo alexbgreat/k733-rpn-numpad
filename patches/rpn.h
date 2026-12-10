@@ -20,6 +20,8 @@ void rpn_send_disarm(void); /* SEND types nothing until the next result */
 /* Hook targets */
 void rpn_calc_task(void);   /* replaces the main loop's bl calc_task (0xE11C) */
 void rpn_refresh_pre(void); /* replaces display_refresh's bl 0x9680 */
+void rpn_key00_first(u8 usage);  /* replace the "00" key's two bl calc_on_key */
+void rpn_key00_second(u8 usage); /* (0x10404, 0x1040A): swap X/Y in RPN mode */
 
 /* Formatter: right-align v into cells[0..width-1]; if ascii is non-NULL it gets the
  * same text ("-12.5", >= 13 B). Returns 0, or -1 if it does not fit (cells hold "oF",

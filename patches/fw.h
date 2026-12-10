@@ -26,6 +26,7 @@ void fw_delay_us(u32 us);                      /* 0x1FD0: busy-wait on 16 MHz sy
 double fw_strtod(const char *s);                 /* 0xE83C: '-', digits, '.', e/E exponent  */
 int fw_sprintf(char *buf, const char *fmt, ...); /* 0x1455C: used by stock as ("%f", double) */
 double fw_calc_apply(double a, double b, u32 op); /* 0xE234: '+'0x57 '-'0x56 '*'0x55 '/'0x54, 0xF0 sqrt(a), 0xF1 a/100 */
+void fw_calc_on_key(u8 usage);                   /* 0xF658: keyboard usage -> calculator FIFO (DECOMP 4.2) */
 u8 fw_calc_pop(void);                            /* 0xE5E8: next calculator key, 0xFF if none   */
 void fw_calc_task(void);                         /* 0xE11C: stock calculator, one key per call  */
 void fw_disp_prepass(void);                      /* 0x9680: battery / mode icon updates          */

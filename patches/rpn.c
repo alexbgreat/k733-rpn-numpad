@@ -16,6 +16,7 @@
  *                    not typing: DROP
  *   AC (0xF2)        cancel the edit (X goes back to what it was); not typing: clear
  *   0xF0 / 0xF1      sqrt / percent of X, if a key ever sends them
+ *   0xF5             swap X/Y (the "00" key in RPN mode, see rpn_key00)
  *
  * Display: X (as typed while editing), or the selected level ("N value" when
  * scrolled, N = 1 for Y, matching its separator), right-aligned in 10 digits,
@@ -41,6 +42,7 @@
 #define K_AC 0xF2
 #define K_SQRT 0xF0
 #define K_PCT 0xF1
+#define K_SWAP 0xF5 /* synthetic: queued by the "00" key in RPN mode */
 
 #define E_ARGS 1
 #define E_DIV0 2
@@ -606,6 +608,8 @@ static void key(u8 k)
         binary(k);
     } else if (k == K_SQRT || k == K_PCT) {
         unary(k);
+    } else if (k == K_SWAP) {
+        rpn_swap();
     } else if (k == K_BKSP) {
         if (st->entering) {
             volatile char *e = st->entry;
@@ -629,10 +633,26 @@ static void key(u8 k)
             rpn_clear();
         }
     }
-    /* anything else (0xF3..0xF8, ...) is ignored */
+    /* anything else (0xF3, 0xF4, 0xF6..0xF8, ...) is ignored */
 }
 
 /* ---------------------------------------------------------------- hooks */
+
+/*
+ * The "00" key: stock calls calc_on_key(0x62) twice from the HID key handler
+ * (0x10404, 0x1040A). In RPN mode the first call queues K_SWAP instead and the
+ * second does nothing; otherwise both pass through, so stock "00" is unchanged.
+ */
+void rpn_key00_first(u8 usage)
+{
+    fw_calc_on_key(rpn_active() ? K_SWAP : usage);
+}
+
+void rpn_key00_second(u8 usage)
+{
+    if (!rpn_active())
+        fw_calc_on_key(usage);
+}
 
 void rpn_calc_task(void)
 {

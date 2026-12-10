@@ -26,6 +26,7 @@ Saving RPN on/off to flash (added later on 2026-11-25) is **confirmed on hardwar
   | `+ - * /` | Y op X | Y op X |
   | Backspace | delete a character; deleting the last one puts X back as it was | DROP |
   | AC | put X back as it was before typing | clear the stack |
+  | `00` | finish X, then swap X/Y | swap X/Y |
   | 0xF0 / 0xF1 | √X / X% | √X / X% (no key on the pad sends these yet) |
 - **Knob turn (menu closed):** scrolls the stack. The display shows `N value`, with the level number on the left and its value
   on the right, numbered from Y = 1 so it matches the separators. The separator for that level blinks every 0.4 s. Any key returns to X. With RPN off, the knob turn is volume, as stock.
@@ -75,9 +76,10 @@ Saving RPN on/off to flash (added later on 2026-11-25) is **confirmed on hardwar
 | Display send | 0x9754 in display_refresh | `bl rpn_disp_send` (lays the overlay over the wire buffer) |
 | Calculator task | 0x196E, 0x197C, 0x1982 in the main loop | `bl rpn_calc_task` (runs the stock calculator when RPN is off) |
 | Refresh pre-pass | 0x96E6 in display_refresh | `bl rpn_refresh_pre` (blink tick) |
+| `00` key | 0x10404, 0x1040A in the HID key handler (its two `bl calc_on_key(0x62)`) | `bl rpn_key00_first/second`: in RPN mode the first queues synthetic code 0xF5 (swap) and the second does nothing; otherwise both call stock 0xF658 |
 | SEND | none | `rpn.c` writes the stock SEND buffer 0x8467B8 and sets the ready flag 0x847017 (skipped while a SEND is typing) |
 
-The added code sits at 0x1EB20 and grows `firmware_size` from 0x1EB14 to 0x1F984 (3 696 B added).
+The added code sits at 0x1EB20 and grows `firmware_size` from 0x1EB14 to 0x1F9B4 (3 744 B added).
 
 ## Source files (`patches/`)
 
