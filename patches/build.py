@@ -75,6 +75,15 @@ RPN_HOOKS = [
 ]
 
 
+# Byte patches: (address, expected stock bytes, new bytes). Only for patches that list them.
+# PC mode "00" key -> a single comma. Its special-key handler 0xFDB4 arms a press/release counter
+# at 0x8467C8 that the main loop (0x1207A) runs down, sending usage 0x62 (KP 0) on each step.
+COMMA_00 = [
+    (0xFDBE, bytes.fromhex("04a2"), bytes.fromhex("02a2")),   # movs r2,#4 -> #2: one press + release
+    (0x12092, bytes.fromhex("62a1"), bytes.fromhex("36a1")),  # movs r1,#0x62 (KP 0) -> #0x36 (",")
+]
+
+
 def tc32_bl(src, dst):
     """TC32 encoding of `bl dst` placed at src (Thumb BL pair, halfwords permuted)."""
     off = dst - (src + 4)
@@ -96,14 +105,14 @@ def run(args):
     return r.stdout
 
 
-# name: (sources, call hooks[, extra jump-table hooks])
+# name: (sources, call hooks[, extra jump-table hooks[, byte patches]])
 PATCHES = {
     "census": (["stub.S", "census.c"], []),
     "ramtest": (["stub.S", "disp.c", "ramtest.c"], []),  # crashed: 0x845500.. is the I-cache
     "stacktest": (["stub.S", "disp.c", "stacktest.c"], []),
     # "menu" (step 3) grew into "rpn"; k733_menu.bin is the last menu-only image.
     "rpn": (["stub.S", "turn.S", "keys.S", "calc.S", "overlay.c", "rpn.c", "menu.c", "nv.c"],
-            TURN_HOOKS + DISP_HOOK + RPN_HOOKS, NUMLOCK_HOOK),
+            TURN_HOOKS + DISP_HOOK + RPN_HOOKS, NUMLOCK_HOOK, COMMA_00),
 }
 
 
@@ -190,6 +199,7 @@ def main():
 
     sources, calls, *extra = PATCHES[name]
     tables = HOOKS + (extra[0] if extra else [])
+    bytepatches = extra[1] if len(extra) > 1 else []
     elf = build_elf(sources)
     for s in (".data", ".bss"):
         assert section(elf, s)[1] == 0, "%s is non-empty: patches may not own RAM" % s
@@ -242,6 +252,11 @@ def main():
         assert CODE_BASE <= target < end
         img[addr:addr + 4] = tc32_bl(addr, target)
 
+    for addr, stock, new in bytepatches:
+        assert bytes(img[addr:addr + len(stock)]) == stock, "byte patch 0x%X: unexpected bytes %s" % (addr, img[addr:addr + len(stock)].hex())
+        assert len(new) == len(stock)
+        img[addr:addr + len(new)] = new
+
     struct.pack_into("<I", img, SIZE_FIELD, new_size)
     crc = (~zlib.crc32(bytes(img[:new_size - 4]))) & 0xFFFFFFFF
     struct.pack_into("<I", img, new_size - 4, crc)
@@ -251,6 +266,7 @@ def main():
     allowed = [(SIZE_FIELD, SIZE_FIELD + 4), (STOCK_SIZE - 4, new_size)]
     allowed += [(a, a + 4) for a, _, _ in tables]
     allowed += [(a, a + 4) for a, _, _ in calls]
+    allowed += [(a, a + len(n)) for a, _, n in bytepatches]
     for i in range(len(img)):
         if img[i] != golden[i]:
             assert any(lo <= i < hi for lo, hi in allowed), "unexpected change at 0x%X" % i

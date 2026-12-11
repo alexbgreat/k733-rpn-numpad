@@ -3,6 +3,10 @@
 # The CRC is the image trailer CRC the flasher page shows, so the page can mark
 # which entry matches the image it offers. Lines starting with # are ignored.
 
+== 2026-12-11 · CRC A667EFF6
+- In PC (numpad) mode the 00 key types a comma instead of two zeros.
+  In calculator mode 00 still swaps X and Y (RPN on) or types 00 (RPN off).
+
 == 2026-12-10 · CRC 58CF31D2
 - In RPN mode the 00 key swaps X and Y (if you are typing a number, it is
   entered first). With RPN off, or in PC mode, 00 works as before.

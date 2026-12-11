@@ -8,7 +8,7 @@ Saving RPN on/off to flash (added later on 2026-11-25) is **confirmed on hardwar
 
 - **Entry:** RPN lives inside CAL mode. A short click on the knob opens the menu; `rPn on/oFF` there toggles RPN.
   A long press still toggles the stock backlight-adjust mode, and in that mode the knob works exactly as stock.
-  PC mode is untouched.
+  In PC mode the knob is untouched.
 - **Menu** (turn the knob to move, the lit separator shows the position, click to choose):
   `rPn on/oFF` · `nEG` (change the sign of the entry or of X) · `SUUAP` (swap X/Y) · `roLL` (roll down: X goes to the bottom) · `CLr` · `ESC`.
   `rPn on/oFF` keeps the menu open so you can see the change; every other item closes it.
@@ -46,6 +46,7 @@ Saving RPN on/off to flash (added later on 2026-11-25) is **confirmed on hardwar
 - **Num Lock key:** does nothing in CAL mode, so the host's Num Lock state is left alone. In PC mode it sends Num Lock (0x53) as stock.
 - **PC mode** sends keypad usages for every digit and operator: KP 0–9, KP `.`, and KP `/ * - +` and Enter.
   The exceptions are Backspace (0x2A), AC (sends Esc) and the Num Lock key (0x53). The keymap is unchanged from stock (DECOMP §4.1).
+  The `00` key sends a single comma (usage 0x36, the main-keyboard `,`, so its character depends on the host layout); stock sent KP 0 twice.
 
 ## Stack and RAM
 
@@ -77,6 +78,7 @@ Saving RPN on/off to flash (added later on 2026-11-25) is **confirmed on hardwar
 | Calculator task | 0x196E, 0x197C, 0x1982 in the main loop | `bl rpn_calc_task` (runs the stock calculator when RPN is off) |
 | Refresh pre-pass | 0x96E6 in display_refresh | `bl rpn_refresh_pre` (blink tick) |
 | `00` key | 0x10404, 0x1040A in the HID key handler (its two `bl calc_on_key(0x62)`) | `bl rpn_key00_first/second`: in RPN mode the first queues synthetic code 0xF5 (swap) and the second does nothing; otherwise both call stock 0xF658 |
+| PC-mode `00` | 0xFDBE, 0x12092 | byte patches: the press/release counter starts at 2 instead of 4, and the usage sent is 0x36 (`,`) instead of 0x62 (KP 0) |
 | SEND | none | `rpn.c` writes the stock SEND buffer 0x8467B8 and sets the ready flag 0x847017 (skipped while a SEND is typing) |
 
 The added code sits at 0x1EB20 and grows `firmware_size` from 0x1EB14 to 0x1F9B4 (3 744 B added).
